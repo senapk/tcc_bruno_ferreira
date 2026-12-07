@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.7)  7 DEC 2026 16:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026/Arch Linux) (preloaded format=pdflatex 2026.12.7)  7 DEC 2026 17:25
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1308,25 +1308,32 @@ LaTeX Warning: Unused global option(s):
 Package babel Info: 'brazil' activates 'portuges' shorthands.
 (babel)             Reported on input line 23.
 )
-\openout1 = `documento.aux'.
+Runaway argument?
+{id=30,dest={73756273656374696F6E2E332E342E31},srcl 
+! File ended while scanning use of \BKM@entry.
+<inserted text> 
+                \par 
+l.86 \begin{document}
+                     
+? 
+! Emergency stop.
+<inserted text> 
+                \par 
+l.86 \begin{document}
+                     
+End of file on the terminal!
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 86.
-LaTeX Font Info:    ... okay on input line 86.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 86.
+ 
+Here is how much of TeX's memory you used:
+ 31699 strings out of 469491
+ 566670 string characters out of 5470044
+ 1265320 words of memory out of 5000000
+ 59995 multiletter control sequences out of 15000+600000
+ 630727 words of font info for 44 fonts, out of 8000000 for 9000
+ 16 hyphenation exceptions out of 8191
+ 99i,1n,120p,2499b,266s stack positions out of 10000i,1000n,20000p,200000b,200000s
+!  ==> Fatal error occurred, no output PDF file produced!
+                                                                                                                                                                                                                                                                                                                  Checking defaults for PU/pdf/m/n on input line 86.
 LaTeX Font Info:    ... okay on input line 86.
 Package hyperref Info: Link coloring OFF on input line 86.
 \myptabbox=\box89
@@ -1346,12 +1353,9 @@ Package hyperref Info: Link coloring OFF on input line 86.
 \everyMPtoPDFconversion=\toks57
 ) (/usr/share/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
-Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
-85.
-
-(/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
-File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
-e
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (/usr/share/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Live
 ))
 \c@lstlisting=\count482
 LaTeX Info: Redefining \microtypecontext on input line 86.
@@ -1371,21 +1375,16 @@ Package microtype Info: Patching command `\showhyphens'.
 Package microtype Info: No adjustment of tracking.
 Package microtype Info: No adjustment of interword spacing.
 Package microtype Info: No adjustment of character kerning.
-
-(/usr/share/texmf-dist/tex/latex/microtype/mt-ptm.cfg
+ (/usr/share/texmf-dist/tex/latex/microtype/mt-ptm.cfg
 File: mt-ptm.cfg 2006/04/20 v1.7 microtype config. file: Times (RS)
 )
 Package caption Info: Begin \AtBeginDocument code.
 Package caption Info: End \AtBeginDocument code.
-
-(/usr/share/texmf-dist/tex/latex/pdflscape/pdflscape.sty
+ (/usr/share/texmf-dist/tex/latex/pdflscape/pdflscape.sty
 Package: pdflscape 2025-06-23 v0.14 Display of landscape pages in PDF
-
-(/usr/share/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
-Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PD
-F (HO)
-
-(/usr/share/texmf-dist/tex/latex/graphics/lscape.sty
+ (/usr/share/texmf-dist/tex/latex/pdflscape/pdflscape-nometadata.sty
+Package: pdflscape-nometadata 2025-06-23 v0.14 Display of landscape pages in PDF (HO)
+ (/usr/share/texmf-dist/tex/latex/graphics/lscape.sty
 Package: lscape 2020/05/28 v3.02 Landscape Pages (DPC)
 )
 Package pdflscape Info: Auto-detected driver: pdftex on input line 81.
@@ -1400,8 +1399,7 @@ Package pdftex.def Info: lib/logo-ufc.png  used on input line 91.
 
 \openout4 = `documento.ist'.
 
-{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts
-/enc/dvips/base/8r.enc} <./lib/logo-ufc.PNG>]
+{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texmf-dist/fonts/enc/dvips/base/8r.enc} <./lib/logo-ufc.PNG>]
 Package hyperref Info: Option `pageanchor' set `true' on input line 93.
 
 Underfull \hbox (badness 10000) in paragraph at lines 94--94
@@ -1413,8 +1411,7 @@ Underfull \hbox (badness 10000) in paragraph at lines 94--94
 
  []
 
-LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line
- 94.
+LaTeX Font Info:    Trying to load font information for OT1+ztmcm on input line 94.
 (/usr/share/texmf-dist/tex/latex/psnfss/ot1ztmcm.fd
 File: ot1ztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OT1/ztmcm.
 )
@@ -1422,34 +1419,24 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `ztmcm' (encoding: OT1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line
- 94.
-
-(/usr/share/texmf-dist/tex/latex/psnfss/omlztmcm.fd
+LaTeX Font Info:    Trying to load font information for OML+ztmcm on input line 94.
+ (/usr/share/texmf-dist/tex/latex/psnfss/omlztmcm.fd
 File: omlztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OML/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line
- 94.
-
-(/usr/share/texmf-dist/tex/latex/psnfss/omsztmcm.fd
+LaTeX Font Info:    Trying to load font information for OMS+ztmcm on input line 94.
+ (/usr/share/texmf-dist/tex/latex/psnfss/omsztmcm.fd
 File: omsztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMS/ztmcm.
 )
-LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line
- 94.
-
-(/usr/share/texmf-dist/tex/latex/psnfss/omxztmcm.fd
+LaTeX Font Info:    Trying to load font information for OMX+ztmcm on input line 94.
+ (/usr/share/texmf-dist/tex/latex/psnfss/omxztmcm.fd
 File: omxztmcm.fd 2000/01/03 Fontinst v1.801 font definitions for OMX/ztmcm.
-)
-(/usr/share/texmf-dist/tex/latex/microtype/mt-msa.cfg
+) (/usr/share/texmf-dist/tex/latex/microtype/mt-msa.cfg
 File: mt-msa.cfg 2006/02/04 v1.1 microtype config. file: AMS symbols (a) (RS)
-)
-(/usr/share/texmf-dist/tex/latex/microtype/mt-msb.cfg
+) (/usr/share/texmf-dist/tex/latex/microtype/mt-msb.cfg
 File: mt-msb.cfg 2005/06/01 v1.0 microtype config. file: AMS symbols (b) (RS)
 )
-LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 9
-4.
-
-(/usr/share/texmf-dist/tex/latex/psnfss/ot1ptm.fd
+LaTeX Font Info:    Trying to load font information for OT1+ptm on input line 94.
+ (/usr/share/texmf-dist/tex/latex/psnfss/ot1ptm.fd
 File: ot1ptm.fd 2001/06/04 font definitions for OT1/ptm.
 )
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <12> not available
@@ -1475,16 +1462,13 @@ Underfull \hbox (badness 10000) in paragraph at lines 96--96
 
 [2
 
-] (./1-pre-textuais/dedicatoria.tex) [3] (./1-pre-textuais/agradecimentos.tex) 
-[4
+] (./1-pre-textuais/dedicatoria.tex) [3] (./1-pre-textuais/agradecimentos.tex) [4
 
 ] (./1-pre-textuais/epigrafe.tex) [5
 
-] (./1-pre-textuais/resumo.tex)
-[6] (./documento.lof) [7
+] (./1-pre-textuais/resumo.tex) [6] (./documento.lof) [7
 
-] (./documento.lot) [8] (./documento.gls) [9]
-(./documento.toc [10]) [11] (./2-textuais/1-introducao.tex
+] (./documento.lot) [8] (./documento.gls) [9] (./documento.toc [10]) [11] (./2-textuais/1-introducao.tex
 Cap\'{\i }tulo 1.
 [12
 
@@ -1499,30 +1483,25 @@ Cap\'{\i }tulo 2.
 <figuras/niveis-de-instrucao.png, id=226, 532.99126pt x 320.19624pt>
 File: figuras/niveis-de-instrucao.png Graphic file (type png)
 <use figuras/niveis-de-instrucao.png>
-Package pdftex.def Info: figuras/niveis-de-instrucao.png  used on input line 21
-.
+Package pdftex.def Info: figuras/niveis-de-instrucao.png  used on input line 21.
 (pdftex.def)             Requested size: 449.25484pt x 269.8913pt.
 File: figuras/niveis-de-instrucao.png Graphic file (type png)
 <use figuras/niveis-de-instrucao.png>
-Package pdftex.def Info: figuras/niveis-de-instrucao.png  used on input line 21
-.
+Package pdftex.def Info: figuras/niveis-de-instrucao.png  used on input line 21.
 (pdftex.def)             Requested size: 448.27077pt x 269.30011pt.
 [16
 
 ] [17 <./figuras/niveis-de-instrucao.png>]
-<figuras/difereca-escolaridade.png, id=252, 684.5575pt x 589.20125pt>
+<figuras/difereca-escolaridade.png, id=251, 684.5575pt x 589.20125pt>
 File: figuras/difereca-escolaridade.png Graphic file (type png)
 <use figuras/difereca-escolaridade.png>
-Package pdftex.def Info: figuras/difereca-escolaridade.png  used on input line 
-41.
+Package pdftex.def Info: figuras/difereca-escolaridade.png  used on input line 41.
 (pdftex.def)             Requested size: 408.26208pt x 351.39273pt.
 File: figuras/difereca-escolaridade.png Graphic file (type png)
 <use figuras/difereca-escolaridade.png>
-Package pdftex.def Info: figuras/difereca-escolaridade.png  used on input line 
-41.
+Package pdftex.def Info: figuras/difereca-escolaridade.png  used on input line 41.
 (pdftex.def)             Requested size: 408.26208pt x 351.39273pt.
- [18 <./figuras/difereca-escolaridade.png>] [19]) (./2-textuais/3-metodologia.t
-ex [20]
+ [18 <./figuras/difereca-escolaridade.png>] [19]) (./2-textuais/3-metodologia.tex [20]
 Cap\'{\i }tulo 3.
 [21
 
@@ -1536,17 +1515,19 @@ File: figuras/Fluxo.png Graphic file (type png)
 <use figuras/Fluxo.png>
 Package pdftex.def Info: figuras/Fluxo.png  used on input line 48.
 (pdftex.def)             Requested size: 448.24411pt x 290.07573pt.
- [22] [23 <./figuras/Fluxo.png>]
-<figuras/editor-planilha-dados.png, id=333, 849.1725pt x 729.72626pt>
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[22] [23 <./figuras/Fluxo.png>]
+<figuras/editor-planilha-dados.png, id=334, 849.1725pt x 729.72626pt>
 File: figuras/editor-planilha-dados.png Graphic file (type png)
 <use figuras/editor-planilha-dados.png>
-Package pdftex.def Info: figuras/editor-planilha-dados.png  used on input line 
-76.
+Package pdftex.def Info: figuras/editor-planilha-dados.png  used on input line 76.
 (pdftex.def)             Requested size: 368.01358pt x 316.24808pt.
 File: figuras/editor-planilha-dados.png Graphic file (type png)
 <use figuras/editor-planilha-dados.png>
-Package pdftex.def Info: figuras/editor-planilha-dados.png  used on input line 
-76.
+Package pdftex.def Info: figuras/editor-planilha-dados.png  used on input line 76.
 (pdftex.def)             Requested size: 368.01358pt x 316.24808pt.
  [24]
 <figuras/ferramenta-colab.png, id=341, 963.6pt x 700.6175pt>
@@ -1558,31 +1539,25 @@ File: figuras/ferramenta-colab.png Graphic file (type png)
 <use figuras/ferramenta-colab.png>
 Package pdftex.def Info: figuras/ferramenta-colab.png  used on input line 91.
 (pdftex.def)             Requested size: 434.9687pt x 316.25848pt.
- [25 <./figuras/editor-planilha-dados.png>] [26 <./figuras/ferramenta-colab.png
->]
+ [25 <./figuras/editor-planilha-dados.png>] [26 <./figuras/ferramenta-colab.png>]
 Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `cmtt' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 1
-24.
-
-(/usr/share/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 124.
+ (/usr/share/texmf-dist/tex/latex/psnfss/ts1ptm.fd
 File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
 ) [27{/usr/share/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc}]
 <figuras/organizacao-dados.png, id=369, 671.50874pt x 578.16pt>
 File: figuras/organizacao-dados.png Graphic file (type png)
 <use figuras/organizacao-dados.png>
 Package pdftex.def Info: figuras/organizacao-dados.png  used on input line 148.
-
 (pdftex.def)             Requested size: 367.31241pt x 316.25104pt.
 File: figuras/organizacao-dados.png Graphic file (type png)
 <use figuras/organizacao-dados.png>
 Package pdftex.def Info: figuras/organizacao-dados.png  used on input line 148.
-
 (pdftex.def)             Requested size: 367.31241pt x 316.25104pt.
- [28 <./figuras/organizacao-dados.png>] [29]) (./2-textuais/4-resultados.tex [3
-0]
+ [28 <./figuras/organizacao-dados.png>] [29]) (./2-textuais/4-resultados.tex [30]
 Cap\'{\i }tulo 4.
 [31
 
@@ -1611,22 +1586,15 @@ L3 programming layer <2020/03/25>
  ***********
  ) 
 Here is how much of TeX's memory you used:
- 34120 strings out of 469491
- 609510 string characters out of 5470044
- 1298435 words of memory out of 5000000
- 61804 multiletter control sequences out of 15000+600000
- 679232 words of font info for 292 fonts, out of 8000000 for 9000
+ 34146 strings out of 469491
+ 609854 string characters out of 5470044
+ 1298437 words of memory out of 5000000
+ 61802 multiletter control sequences out of 15000+600000
+ 681159 words of font info for 310 fonts, out of 8000000 for 9000
  16 hyphenation exceptions out of 8191
- 99i,15n,120p,2499b,860s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/
-texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/font
-s/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public
-/cm-super/sftt1200.pfb></usr/share/texmf-dist/fonts/type1/urw/symbol/usyr.pfb><
-/usr/share/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texmf-dist/fo
-nts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utm
-bi8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/te
-xmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on documento.pdf (43 pages, 688779 bytes).
+ 99i,15n,120p,2540b,860s stack positions out of 10000i,1000n,20000p,200000b,200000s
+</usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmmi10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></usr/share/texmf-dist/fonts/type1/public/amsfonts/cm/cmsy10.pfb></usr/share/texmf-dist/fonts/type1/public/cm-super/sftt1200.pfb></usr/share/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texmf-dist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmb8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmbi8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/share/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
+Output written on documento.pdf (43 pages, 689040 bytes).
 PDF statistics:
  717 PDF objects out of 1000 (max. 8388607)
  631 compressed objects within 7 object streams

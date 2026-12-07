@@ -1,35 +1,35 @@
 \chapter{Introdução}
 \label{cap:introducao}
-Esta pesquisa diz respeito do uso de Aprendizado de Maquina (AM), ou em inglês, Machine Learning (ML), como ferramenta a fim de auxiliar alunos do ensino medio a ingressar no ensino superior, a fim melhorar o indices de alunos que ingressam no superior. A partir da análise de dados historicos armazenados em bancos de dados e em editais, definindo-se a construção de um modelo preditivo que possa com os dados, calcular as chances do aluno ingressar em curso do ensino superior.
+Esta pesquisa diz respeito ao uso de aprendizado de máquina (AM), ou, em inglês, \textit{Machine Learning} (ML), como ferramenta para auxiliar alunos do ensino médio a ingressar no ensino superior, a fim de melhorar os índices de ingresso. A partir da análise de dados históricos armazenados em bancos de dados e em editais, propõe-se a construção de um modelo preditivo que possa utilizar esses dados para calcular as chances de um aluno ingressar em um curso do ensino superior.
 
-O uso da tecnologia no cenario da educação vem, ultimamente, se mostrando eficaz no auxilio aos alunos de todas as areas de ensino. Com a diminuição da distancia entre os alunos e as novas tecnologias, o acesso a conhecimento e a analise de desempenho, se tornaram fatores essenciais \cite{fundacaoitau_ia}
+O uso da tecnologia no cenário da educação vem se mostrando eficaz no auxílio aos alunos de todas as áreas de ensino. Com a diminuição da distância entre os alunos e as novas tecnologias, o acesso ao conhecimento e a análise de desempenho tornaram-se fatores essenciais \cite{fundacaoitau_ia}.
 
-Vive-se em um atual cenario de centralização da informação, onde os dados definem a organização social, cultural e economica conteporanea. O desigual acesso a dados na atual sociedade geram inumeros riscos aos individuos\cite{castells1999sociedade}.
+Vive-se em um cenário de centralização da informação, no qual os dados definem a organização social, cultural e econômica contemporânea. O acesso desigual aos dados na sociedade atual gera inúmeros riscos aos indivíduos \cite{castells1999sociedade}.
 
-O aluno que deseja ingressar de forma gratuita no ensino superior deve primeiro passar pela prova Exame Nacional do Ensino Médio (ENEM) e depois passar pelo sistema de seleção do Sistema de Seleção Unificada \cite{luz2020sisu}. Porem com as recentes alterações nos mecanismos de ingresso do ensino superior muitos alunos de camadas populares estão com assimetria no acesso a informações importantes o que diminuem suas chances de ingressar \cite{barros2015expansao}.
+O aluno que deseja ingressar de forma gratuita no ensino superior deve primeiro realizar o Exame Nacional do Ensino Médio (ENEM) e depois participar do processo de seleção do Sistema de Seleção Unificada (SISU) \cite{luz2020sisu}. Porém, com as recentes alterações nos mecanismos de ingresso no ensino superior, muitos alunos de camadas populares enfrentam assimetrias no acesso a informações importantes, o que diminui suas chances de ingresso \cite{barros2015expansao}.
 
-Muitos estudantes saem do ensino medio completamente alheios sobre o que querem cursar ou ate mesmo sabem o que desejam de vocação mas não tem noção de como seguir nessa vocação, o que força alunos nesse "tempo de estranhamento" tomar escolhas baseadas em percepções superficiais ou "achismo" \cite{coulon2008condicao}.
+Muitos estudantes saem do ensino médio sem saber o que querem cursar ou até sabem qual vocação desejam seguir, mas não têm noção de como fazê-lo, o que os leva, nesse "tempo de estranhamento", a tomar decisões baseadas em percepções superficiais ou "achismo" \cite{coulon2008condicao}.
 
-Não se tem a presença de muitas ferramentas com o intuito genuino de auxiliar alunos durantes esse tempo turbulento que é a fase de ingressar para o ensino superior. As informações são dissolvidas em editais e portarias, e não se tem muitas formas do aluno calcular ou simular suas probabilidades de ingressar no ensino superior.
+Não há muitas ferramentas com o intuito de auxiliar alunos durante a fase de ingresso no ensino superior. As informações estão dispersas em editais e portarias, e não há muitas formas de o aluno calcular ou simular suas probabilidades de ingresso.
 
-ML é uma da das areas da ciencia da computação que teve uma enorme evolução na capacidade de calculo de probabilidades. Dessa forma, demonstrando ser uma ferramenta excepcional quando utilizado de forma correta no cenario da educação, permitindo, que seja calculado as chances de evasão de alunos como tambem seu desempenho \cite{ensaio2022ia_evasao}.
+ML é uma das áreas da ciência da computação que apresentou uma grande evolução na capacidade de cálculo de probabilidades. Dessa forma, demonstra ser uma ferramenta excepcional quando utilizada corretamente no cenário da educação, permitindo calcular tanto as chances de evasão dos alunos quanto seu desempenho \cite{ensaio2022ia_evasao}.
 
-Levando em contexto tudo ja dito, essa pequisa visa, não apenas, calcular as chances de um aluno ingressar no ensino superior, mas com analise critica de dados cruciais coletados, desenvolver um modelo analitico capaz de aixiliar o aluno na tomada de sua decição, clareando sua percepção da situação que se encontra. 
+Considerando o que foi apresentado, esta pesquisa visa não apenas calcular as chances de um aluno ingressar no ensino superior, mas também, por meio da análise crítica dos dados coletados, desenvolver um modelo analítico capaz de auxiliá-lo na tomada de decisão, esclarecendo sua percepção da situação em que se encontra.
 
 \section{Problema e motivação}\label{sec:problema-e-motivacao}
 
 \subsection{Problema}
-O momento de ingressar no ensino superior, para um aluno de ensino medio, representa um momento decisivo muito tenso na sua trajetoria educacional e profissional, mas tal momento muitas vezes é marcado por barreiras e dificuldades que vão muito alem de rendimento academico e provas. 
-A desinformação vai muito alem de coisas basicas como, saber a data da prova ou qual tipo de caneta deve utilizar, abrange sobre como todo o sistema funciona na pratica, o cenario educacional do brasil tem varios mecanismos de acesso como: ENEM, SISU, PROUNI e FIES.  O que cria um cenario complexo, essa ausência de clareza alimenta o que se pode chamar de "alheamento" em relação à vida universitária. Essa falta de noção do cotidiano academico, oportunidade e disponibilidade de cursos e as pespectivas reais do cenario profissional, o jovem tende a tomar decisões baseadas em impressões superficiais, estereótipos ou pressões externas.
+O ingresso no ensino superior representa, para um aluno do ensino médio, um momento decisivo e de grande tensão em sua trajetória educacional e profissional. Esse momento, porém, muitas vezes é marcado por barreiras e dificuldades que vão muito além do rendimento acadêmico e das provas.
+A desinformação vai muito além de questões básicas, como saber a data da prova ou qual tipo de caneta utilizar: abrange a compreensão de como todo o sistema funciona na prática. O cenário educacional do Brasil tem vários mecanismos de acesso, como ENEM, SISU, PROUNI e FIES, o que o torna complexo. Essa ausência de clareza alimenta o que se pode chamar de "alheamento" em relação à vida universitária. Diante da falta de conhecimento do cotidiano acadêmico, das oportunidades e da disponibilidade de cursos e das perspectivas reais do cenário profissional, o jovem tende a tomar decisões baseadas em impressões superficiais, estereótipos ou pressões externas.
 
-Na atual sociedade fortemente centrada em recursos e ferramentas digitais, a ausência de ferramentas tecnológicas voltadas à educação aprofunda essas desigualdades. As Tecnologias educacionais têm o potencial de viabilizar o acesso a informações estratégicas e auxiliar o estudante ao longo do ensino médio.Quando essas ferramentas inexistem ou não chegam ao aluno, a preparação e a tomada de decisão ficam restritas ao repertório imediato da escola ou da rede familiar.
+Na sociedade atual, fortemente centrada em recursos e ferramentas digitais, a ausência de ferramentas tecnológicas voltadas à educação aprofunda essas desigualdades. As tecnologias educacionais têm o potencial de viabilizar o acesso a informações estratégicas e auxiliar o estudante ao longo do ensino médio. Quando essas ferramentas inexistem ou não chegam ao aluno, a preparação e a tomada de decisão ficam restritas ao repertório imediato da escola ou da rede familiar.
 
-Nessa contexto apresentado, o problema a ser resolvido pela pesquisa é: \textbf{De que forma se pode desenvolver uma aplicação com tecnicas de ML que pode axiliar alunos na ingressar do ensino superior calculando as probabilidades de ingressar?}
+Nesse contexto, o problema a ser resolvido pela pesquisa é: \textbf{De que forma se pode desenvolver uma aplicação com técnicas de ML que auxilie alunos no ingresso no ensino superior, calculando suas probabilidades de ingresso?}
 
 \subsection{Motivação}
-Observou-se inicialmente a importancia desse tema a partir de relatos de alunos do ensino superior, a respeito das dificuldades e de falta de informação durante o momento de ingressar no ensino superior via SISU. Apartir desses relatos iniciais foi feito um levantamento de dados feito no Instituto Nacional de Estudos e Pesquisas Educacionais(INEP), Ministério da Educação(MEC) e na internet em geral. A partir desse segundo levantamento, ficou obvio a ausencia de ferramentas especificas para o auxilio de alunos que desejam ingressar no ensino superior que fazem uso de tecnicas de machine learning.
+Observou-se inicialmente a importância desse tema a partir de relatos de alunos do ensino superior a respeito das dificuldades e da falta de informação durante o ingresso via SISU. A partir desses relatos iniciais, foi realizado um levantamento de dados no Instituto Nacional de Estudos e Pesquisas Educacionais (INEP), no Ministério da Educação (MEC) e na internet em geral. Esse segundo levantamento evidenciou a ausência de ferramentas específicas que utilizem técnicas de ML para auxiliar alunos que desejam ingressar no ensino superior.
 
-A tabela 1 abaixo, demonstra a a ausencia de ferramentas voltadas especificamente para o cenario de ingressar do ensino superior inserido no contexto educacional do ensino medio. Dessa forma se mostrou mais que necessario o desenvolvimento de uma aplicação de predição utilizando tecnicas de ML a fim de axuliar alunos no ensino medio a ingressar no ensino superior. 
+A tabela 1, abaixo, demonstra a ausência de ferramentas voltadas especificamente para o ingresso no ensino superior, considerando o contexto educacional do ensino médio. Dessa forma, mostrou-se necessário desenvolver uma aplicação de predição utilizando técnicas de ML para auxiliar alunos do ensino médio a ingressar no ensino superior.
 
 \begin{table}[htbp]
 \centering
@@ -39,32 +39,32 @@ A tabela 1 abaixo, demonstra a a ausencia de ferramentas voltadas especificament
 \toprule
 \textbf{\#} & \textbf{Categoria} & \textbf{Qtd.} \\
 \midrule
-1 & Ferramentas tecnológicas na educação (Geral) & 14 \\
+1 & Ferramentas tecnológicas na educação (geral) & 14 \\
 \addlinespace
-2 & Ferramentas de Machine Learning / IA na educação (Geral) & 12  \\
+2 & Ferramentas de ML / IA na educação (geral) & 12  \\
 \addlinespace
-3 & Ferramentas tecnológicas voltadas ao Ensino Médio & 13  \\
+3 & Ferramentas tecnológicas voltadas ao ensino médio & 13  \\
 \addlinespace
-4 & Ferramentas de ML / IA voltadas ao Ensino Médio & 12  \\
+4 & Ferramentas de ML / IA voltadas ao ensino médio & 12  \\
 \addlinespace
-5 & Ferramentas tecnológicas para ingresso no Ensino Superior & 10  \\
+5 & Ferramentas tecnológicas para ingresso no ensino superior & 10  \\
 \addlinespace
-6 & Ferramentas de ML / IA para predição/auxílio no ingresso ao Ensino Superior & 4  \\
+6 & Ferramentas de ML / IA para predição/auxílio no ingresso no ensino superior & 4  \\
 \bottomrule
 \end{tabularx}
 \par\vspace{0.2cm}
 \footnotesize\textit{Fonte:} Elaborado pelo autor (2026) com base no mapeamento de plataformas educacionais, edtechs e iniciativas acadêmicas.
 \end{table}
 
-\section{Objetivos Gerais}\label{sec:objetivos-gerais}
-O  objetivo geral deste trabalho é, utilizando técnicas de machine learning, desenvolver uma aplicação capaz de auxiliar alunos a ingressarem no ensino superior.
+\section{Objetivo geral}\label{sec:objetivos-gerais}
+O objetivo geral deste trabalho é desenvolver, utilizando técnicas de ML, uma aplicação capaz de auxiliar alunos a ingressar no ensino superior.
 
 
-\section{Objetivos Especificos}\label{sec:objetivos-especificos}
+\section{Objetivos específicos}\label{sec:objetivos-especificos}
 \begin{enumerate}
-    \item Realizar uma análise bibliográfica a fim de descobrir e analisar o funcionamento da ingressar para o ensino superior quanto a fatores influentes e teorias relacionadas à questão;  
-    \item Identificar quais dados e informações, conforme o levantamento feito e que são de importância para o modelo estão disponíveis para acesso e coleta;
-    \item Selecionar, relacionar e coletar os dados e informações disponíveis e de maior relevância a fim de compor o(s) banco de dados de amostra(s)  
+    \item Realizar uma análise bibliográfica a fim de compreender e analisar o funcionamento do ingresso no ensino superior, considerando os fatores influentes e as teorias relacionadas à questão;
+    \item Identificar quais dados e informações relevantes para o modelo, conforme o levantamento realizado, estão disponíveis para acesso e coleta;
+    \item Selecionar, relacionar e coletar os dados e as informações disponíveis de maior relevância a fim de compor o(s) banco(s) de dados de amostra(s);
     \item Preparar os conjuntos de dados para treinamento e teste do modelo;
     \item  Treinar, testar e validar o modelo.
 \end{enumerate}
