@@ -576,7 +576,7 @@
         \vspace{-0.4cm}
 		\MakeUppercase{\imprimiries} \\
 		\MakeUppercase{\imprimircentro} \\
-		\MakeUppercase{\imprimirdepartamento} \\
+		\ifnotempty{\imprimirdepartamento}{\MakeUppercase{\imprimirdepartamento} \\}{}
 		\abntex@ifnotempty{\imprimirprogramadoutorado}{
 			\MakeUppercase{\imprimirprogramadoutorado} \\
 		}		
@@ -609,7 +609,7 @@
         \vspace{-0.4cm}
 		\MakeUppercase{\imprimiries} \\
 		\MakeUppercase{\imprimircentro} \\
-		\MakeUppercase{\imprimirdepartamento} \\
+		\ifnotempty{\imprimirdepartamento}{\MakeUppercase{\imprimirdepartamento} \\}{}
 		\abntex@ifnotempty{\imprimirprogramamestrado}{
 			\MakeUppercase{\imprimirprogramamestrado} \\
 		}		
@@ -642,7 +642,7 @@
         \vspace{-0.4cm}
 		\MakeUppercase{\imprimiries} \\
 		\MakeUppercase{\imprimircentro} \\
-		\MakeUppercase{\imprimirdepartamento} \\
+		\ifnotempty{\imprimirdepartamento}{\MakeUppercase{\imprimirdepartamento} \\}{}
 		\MakeUppercase{Curso de #1 em \imprimirgraduacaoem} \\
 
 		\vspace{\onelineskip}
@@ -693,11 +693,7 @@
 	
 	\vspace{4.0cm}
 	
-	%Retira o espaço do paragrafo
-	\hspace*{-2cm}
-	%Adiciona o espaço da margem
-	\hspace*{8cm}
-	\begin{minipage}{8cm}
+\noindent\hfill\begin{minipage}{8cm}
 		\begin{SingleSpace}
 			\imprimirpreambulo	
 			\newline
@@ -805,11 +801,7 @@
 	\vspace{\onelineskip}
 	\vspace{\onelineskip}
 	
-	%Retira o espaço do paragrafo
-	\hspace*{-2cm}
-	%Adiciona o espaço da margem
-	\hspace*{8cm}	
-	\begin{minipage}{8cm}
+\noindent\hfill\begin{minipage}{8cm}
 		\begin{SingleSpace}
 			\imprimirpreambulo \\			
 		\end{SingleSpace}		
@@ -866,11 +858,7 @@
 	\vspace{2cm}
 	\vspace{\onelineskip}
 	
-	%Retira o espaco do paragrafo
-	\hspace*{-2cm}
-	%Adiciona o espaço da margem
-	\hspace*{8cm}	
-	\begin{minipage}{8cm}
+\noindent\hfill\begin{minipage}{8cm}
 		\begin{SingleSpace}
 			\imprimirpreambulo \\			
 		\end{SingleSpace}		
@@ -984,11 +972,7 @@
 	\ifthenelse{\boolean{ufctex@ehqualificacao}}{}{
 		\vspace*{20cm}
 		\vfill
-		%Retira o espaço do paragrafo
-		\hspace*{-2cm}
-		%Adiciona o espaço da margem
-		\hspace*{8cm}	
-		\begin{minipage}{8cm}
+\noindent\hfill\begin{minipage}{8cm}
 			\input{#1}
 		\end{minipage}
 		\pagebreak
@@ -1028,11 +1012,7 @@
 	\ifthenelse{\boolean{ufctex@ehqualificacao}}{}{
 		\vspace*{\fill}
 		\vfill
-		%Retira o espaco do paragrafo
-		\hspace*{-2cm}
-		%Adiciona o espaco da margem
-		\hspace*{8cm}	
-		\begin{minipage}{8cm}
+\noindent\hfill\begin{minipage}{8cm}
 			\input{#1}
 			\raggedright{(\imprimirautordaepigrafe) \par}
 		\end{minipage}		

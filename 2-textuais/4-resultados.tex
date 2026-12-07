@@ -13,7 +13,7 @@
 	\captionsetup{width=15cm}
 	\caption{Desempenho comparativo dos baselines e algoritmos de regressão (Validação Temporal 2025.1)}
 	\label{tab:desempenho-modelos}
-	\begin{tabular}{lccc}
+	\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xccc}
 		\toprule
 		Modelo / Abordagem & MAE (pontos) & RMSE (pontos) & Coeficiente $R^2$ \\
 		\midrule
@@ -24,7 +24,7 @@
 		\textbf{ML — Huber Regressor (Robusto a Outliers)} & 11,40 & 15,61 & 0,816 \\
 		\textbf{ML — Ridge Regression} & 13,77 & 17,24 & 0,776 \\
 		\bottomrule
-	\end{tabular}
+	\end{tabularx}
 	\Fonte{Autor}
 \end{table}
 
@@ -46,7 +46,7 @@
 \end{itemize}
 
 \section{Algoritmos Lineares Regularizados}\label{sec:algoritmos-lineares}
-    Os modelos lineares foram avaliados utilizando um \textit{pipeline} de pré-processamento composto por imputação pela mediana (\texttt{SimpleImputer}), padronização de escala (\texttt{StandardScaler}) para atributos numéricos e codificação \textit{One-Hot} (\texttt{OneHotEncoder}) para a variável categórica \texttt{curso}:
+    Os modelos lineares foram avaliados utilizando um \textit{pipeline} de pré-processamento composto por imputação pela mediana (\texttt{Simple\allowbreak Imputer}), padronização de escala (\texttt{Standard\allowbreak Scaler}) para atributos numéricos e codificação \textit{One-Hot} (\texttt{OneHotEncoder}) para a variável categórica \texttt{curso}:
 
 \begin{itemize}
     \item \textbf{ML — Ridge Regression:} aplicando penalização $L_2$ ($\alpha = 10,0$) para mitigar a multicolinearidade entre os \textit{lags} temporais (\texttt{corte\_t}, \texttt{corte\_t\_menos\_1} e médias móveis), o modelo alcançou MAE de 13,77 pontos, RMSE de 17,24 pontos e $R^2$ de 0,776. A linearidade global imposta pelo algoritmo limitou sua capacidade de capturar oscilações abruptas específicas de determinados cursos.
@@ -71,9 +71,9 @@
 	\captionsetup{width=16cm}
 	\caption{Amostra das projeções de nota de corte e calibração de incerteza por curso}
 	\label{tab:amostra-projecoes}
-	\begin{tabular}{lcccc}
+	\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}Xcccc}
 		\toprule
-		Curso & Último Corte ($c_t$) & Corte Previsto ($\hat{c}_{t+1}$) & Incerteza ($\sigma$) & Confiança \\
+		Curso & \shortstack{Último Corte\\($c_t$)} & \shortstack{Corte Previsto\\($\hat{c}_{t+1}$)} & \shortstack{Incerteza\\($\sigma$)} & Confiança \\
 		\midrule
 		Administração (Integral) & 689,64 & 689,98 & 3,00 & Alta \\
 		Arquitetura e Urbanismo & 727,96 & 726,82 & 3,70 & Alta \\
@@ -86,7 +86,7 @@
 		Ciência da Computação (Crateús) & 682,42 & 682,48 & 14,57 & Baixa \\
 		Ciência da Computação (CC) & 765,82 & 766,85 & 30,64 & Baixa \\
 		\bottomrule
-	\end{tabular}
+	\end{tabularx}
 	\Fonte{Autor}
 \end{table}
 

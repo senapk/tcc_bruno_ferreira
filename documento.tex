@@ -6,7 +6,6 @@
     subsection=Title, % Todas as subsecoes devem ter caixa alta somente na primeira letra
     oneside,          % Usada para impressao em apenas uma face do papel
     english,          % Hifenizacoes em ingles
-    spanish,          % Hifenizacoes em espanhol
     brazil,           % Ultimo idioma eh o idioma padrao do documento
     fleqn             % Comente esta linha se quiser centralizar as equacoes. Comente também a linha 65 abaixo
 ]{lib/abntex2}
@@ -87,7 +86,11 @@
 \begin{document}	
 
 	% Elementos pré-textuais
+	% A capa não recebe âncora, pois a folha de rosto reinicia a numeração.
+	\hypersetup{pageanchor=false}
 	\imprimircapa{}
+	\clearpage
+	\hypersetup{pageanchor=true}
 	\imprimirfolhaderosto{}
 	%\imprimirerrata{elementos-pre-textuais/errata}
 	\imprimirfolhadeaprovacao

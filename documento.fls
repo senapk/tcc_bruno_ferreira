@@ -1,6 +1,6 @@
 PWD /home/tiger/Downloads/tcc_bruno_ferreira
 INPUT /usr/share/texmf-dist/web2c/texmf.cnf
-INPUT /var/lib/texmf/web2c/pdftex/pdflatex.fmt
+INPUT /home/tiger/.texlive/texmf-var/web2c/pdftex/pdflatex.fmt
 INPUT /home/tiger/Downloads/tcc_bruno_ferreira/documento.tex
 OUTPUT documento.log
 INPUT ./lib/abntex2.cls
@@ -109,9 +109,6 @@ INPUT /usr/share/texmf-dist/tex/generic/babel/txtbabel.def
 INPUT /usr/share/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
 INPUT /usr/share/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
 INPUT /usr/share/texmf-dist/tex/generic/babel/locale/en/babel-english.tex
-INPUT /usr/share/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex
-INPUT /usr/share/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex
-INPUT /usr/share/texmf-dist/tex/generic/babel/locale/es/babel-spanish.tex
 INPUT /usr/share/texmf-dist/tex/generic/babel/locale/invalid/babel-brazil.tex
 INPUT /usr/share/texmf-dist/tex/generic/babel/locale/invalid/babel-brazil.tex
 INPUT /usr/share/texmf-dist/tex/generic/babel/locale/invalid/babel-brazil.tex
@@ -119,8 +116,6 @@ INPUT /usr/share/texmf-dist/tex/generic/babel/locale/en/babel-en.ini
 INPUT /usr/share/texmf-dist/tex/generic/babel-english/english.ldf
 INPUT /usr/share/texmf-dist/tex/generic/babel-english/english.ldf
 INPUT /usr/share/texmf-dist/tex/generic/babel-english/english.ldf
-INPUT /usr/share/texmf-dist/tex/generic/babel/locale/es/babel-es.ini
-INPUT /usr/share/texmf-dist/tex/generic/babel/errbabel.def
 INPUT /usr/share/texmf-dist/tex/generic/babel/locale/pt/babel-pt-BR.ini
 INPUT /usr/share/texmf-dist/tex/generic/babel-portuges/brazilian.ldf
 INPUT /usr/share/texmf-dist/tex/generic/babel-portuges/brazilian.ldf
@@ -192,6 +187,8 @@ INPUT /usr/share/texmf-dist/tex/latex/graphics-cfg/color.cfg
 INPUT /usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx
 INPUT /usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx
 INPUT /usr/share/texmf-dist/tex/latex/graphics/mathcolor.ltx
+INPUT /usr/share/texmf-dist/tex/latex/xurl/xurl.sty
+INPUT /usr/share/texmf-dist/tex/latex/xurl/xurl.sty
 INPUT /usr/share/texmf-dist/tex/latex/microtype/microtype.sty
 INPUT /usr/share/texmf-dist/tex/latex/microtype/microtype.sty
 INPUT /usr/share/texmf-dist/tex/latex/microtype/microtype-pdftex.def
@@ -242,12 +239,6 @@ INPUT /usr/share/texmf-dist/tex/latex/translator/translator.sty
 INPUT /usr/share/texmf-dist/tex/latex/glossaries-english/glossaries-english.ldf
 INPUT /usr/share/texmf-dist/tex/latex/glossaries-english/glossaries-english.ldf
 INPUT /usr/share/texmf-dist/tex/latex/glossaries-english/glossaries-english.ldf
-INPUT /usr/share/texmf-dist/tex/latex/glossaries-spanish/glossaries-spanish.ldf
-INPUT /usr/share/texmf-dist/tex/latex/glossaries-spanish/glossaries-spanish.ldf
-INPUT /usr/share/texmf-dist/tex/latex/glossaries-spanish/glossaries-spanish.ldf
-INPUT /usr/share/texmf-dist/tex/latex/glossaries-spanish/glossaries-spanish-utf8.ldf
-INPUT /usr/share/texmf-dist/tex/latex/glossaries-spanish/glossaries-spanish-utf8.ldf
-INPUT /usr/share/texmf-dist/tex/latex/glossaries-spanish/glossaries-spanish-utf8.ldf
 INPUT /usr/share/texmf-dist/tex/latex/glossaries-portuges/glossaries-pt-BR.ldf
 INPUT /usr/share/texmf-dist/tex/latex/glossaries-portuges/glossaries-pt-BR.ldf
 INPUT /usr/share/texmf-dist/tex/latex/glossaries-portuges/glossaries-pt-BR.ldf
@@ -428,6 +419,9 @@ INPUT ./1-pre-textuais/resumo.tex
 INPUT ./1-pre-textuais/resumo.tex
 INPUT ./1-pre-textuais/resumo.tex
 INPUT 1-pre-textuais/resumo.tex
+INPUT ./documento.gls
+INPUT ./documento.gls
+INPUT documento.gls
 INPUT ./2-textuais/1-introducao.tex
 INPUT ./2-textuais/1-introducao.tex
 INPUT ./2-textuais/1-introducao.tex
@@ -554,6 +548,11 @@ INPUT ./2-textuais/trabalhos-relacionados.tex
 INPUT ./2-textuais/trabalhos-relacionados.tex
 INPUT ./2-textuais/trabalhos-relacionados.tex
 INPUT 2-textuais/trabalhos-relacionados.tex
+INPUT ./documento.bbl
+INPUT ./documento.bbl
+INPUT documento.bbl
+INPUT /usr/share/texmf-dist/fonts/tfm/adobe/times/ptmb8c.tfm
+INPUT /usr/share/texmf-dist/fonts/vf/adobe/times/ptmb8c.vf
 OUTPUT documento.lof
 OUTPUT documento.lot
 OUTPUT documento.toc
