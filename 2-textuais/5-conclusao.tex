@@ -1,46 +1,25 @@
 \chapter{Conclusões e trabalhos futuros}
 \label{chap:conclusoes}
+Este TCC I investigou a previsão de notas de corte do SISU para cursos de graduação da UFC, comparando técnicas de aprendizado de máquina com estratégias estatísticas de referência. O estudo abrangeu a construção de uma base histórica de 2023.1 a 2025.1, a avaliação temporal dos modelos e o desenvolvimento de uma demonstração de ferramenta. O objetivo geral foi parcialmente alcançado, com resultados comparativos preliminares e uma proposta de continuidade para a avaliação da ferramenta.
 
-A educação é um assunto de extrema importância para o cenário atual do Brasil, pois permite superar dificuldades estruturais. A viabilização da educação para as camadas mais populares da população permitirá um investimento considerável em todas as áreas da educação; afinal, a formação de profissionais no ensino superior é um investimento direto na economia e no desenvolvimento do país.
-Nas palavras de Bourdieu \cite{bourdieu2014}, para os filhos das classes populares, o acesso ao ensino superior não representa apenas a aquisição de um diploma, mas a conquista de um capital cultural e simbólico, capaz de romper as barreiras sociais estabelecidas.
-Garantir que todas as pessoas tenham acesso ao ensino superior não apenas traz melhorias econômicas, como citado anteriormente, mas também melhora a vida daqueles que rompem os paradigmas impostos às camadas mais populares. O aprimoramento da qualidade da população por meio da educação superior constitui um dos fatores mais decisivos para o aumento da produtividade econômica e do bem-estar geral, afirma Schultz \cite{schultz1973capital}.
+O principal resultado foi o melhor desempenho da persistência entre as abordagens avaliadas, com MAE de 6,60 pontos, RMSE de 13,75 pontos e $R^2$ de 0,857. O Random Forest foi o melhor entre os modelos de ML, com MAE de 9,70 pontos, RMSE de 14,82 pontos e $R^2$ de 0,834. Esses resultados destacam a importância da comparação com estratégias simples e indicam que a escolha do modelo da ferramenta deve considerar a persistência.
 
-Durante a produção desta pesquisa, foram definidos alguns objetivos para garantir o desenvolvimento de um modelo com excelência, e todos foram alcançados ao longo do trabalho. O mais básico, mas ainda de grande importância, foi compreender as dificuldades que os alunos enfrentam ao tentar ingressar no ensino superior e como aplicar técnicas de ML para amenizar esses fatores.
-
-O segundo objetivo foi definir como o problema deveria ser abordado. Uma série de questionamentos surgiu ao considerar como conduzir o trabalho, dada a natureza volátil das notas de corte durante a época de inscrições.
-
-O terceiro objetivo foi identificar quais dados seriam importantes para a pesquisa. A princípio, parecia uma parte fácil, mas, na coleta, nem todos os dados estavam disponíveis, tratados ou eram de fácil acesso. Isso exigiu mudanças nos critérios de busca diante de conjuntos de dados que inicialmente se mostraram essenciais, mas não eram de livre acesso.
-
-O quarto objetivo diz respeito ao tratamento dos dados coletados. Os dados nunca estão prontos para uso e, na maioria das vezes, não são armazenados em um único local, o que exigiu tratamento para evitar valores nulos, fora do alcance aceitável ou do padrão adotado.
-
-O quinto objetivo foi preparar os conjuntos de dados para treinamento e teste dos modelos. Após a limpeza, a engenharia de atributos temporais sem vazamento de dados e a divisão temporal por \texttt{ultimo\_semestre}, os conjuntos \texttt{X} e \texttt{y} foram estruturados no \textit{notebook} em Python utilizando \texttt{pandas}, \texttt{numpy} e \texttt{scikit-learn}.
-
-O sexto objetivo foi treinar, testar e validar os modelos. Para cumprir esse objetivo, utilizou-se a metodologia CRISP-DM para guiar o fluxo experimental e \texttt{scikit-learn} (com \texttt{ColumnTransformer}, \texttt{Pipeline}, \texttt{Ridge}, \texttt{HuberRegressor}, \texttt{RandomForestRegressor} e \texttt{HistGradientBoostingRegressor}) e \texttt{scipy} para o treinamento comparativo, a validação temporal e o cálculo probabilístico de ingresso.
-
-Entre os resultados obtidos, pode-se destacar que:
+\section{Estado dos objetivos específicos}\label{sec:estado-objetivos}
+O estado dos objetivos específicos reflete as etapas concluídas e as atividades de avaliação previstas para a continuidade da pesquisa:
 \begin{enumerate}
-    \item É possível especular sobre as chances de um aluno ingressar em determinado curso do ensino superior.
-    \item Caso o aluno não tenha nota suficiente para ingressar em um curso específico, o modelo pode indicar-lhe a melhor escolha a fazer.
+    \item \textbf{Identificar os dados históricos e os atributos potencialmente relevantes — alcançado no recorte do TCC I.} Foram identificadas fontes institucionais e informações de cursos, notas de corte, vagas, ingressantes e evasão.
+    \item \textbf{Construir a base histórica — alcançado no recorte do TCC I.} A preparação consolidou 517 registros de 106 cursos e 411 exemplos supervisionados, utilizados na modelagem.
+    \item \textbf{Investigar e implementar técnicas de ML e estratégias de referência — alcançado no conjunto de abordagens avaliadas.} Foram comparados quatro regressores e duas estratégias estatísticas.
+    \item \textbf{Avaliar comparativamente o desempenho — parcialmente alcançado.} Foram obtidos resultados de MAE, RMSE e $R^2$ para 311 exemplos de treinamento e 100 cursos com alvo de validação. A ampliação da avaliação para outras janelas temporais permanece como atividade futura.
+    \item \textbf{Investigar a representação da incerteza — parcialmente alcançado.} Foi construída uma medida de dispersão e foram definidos rótulos de confiança, com um indicador mediano de 8,39 pontos. A avaliação de cobertura e a calibração independente permanecem em aberto.
+    \item \textbf{Desenvolver a ferramenta de apoio à decisão — parcialmente alcançado.} Foi desenvolvida uma demonstração com previsões, dispersão e simulação a partir de uma nota hipotética. A validação com candidatos e a avaliação da utilidade das saídas serão realizadas na continuidade da pesquisa.
 \end{enumerate}
 
-Durante o processo de desenvolvimento desta pesquisa, foram encontradas diversas dificuldades, entre as quais se destacam:
-\begin{enumerate}
-    \item Encontrar todas as informações relevantes, pois, como já citado, grande parte dos dados era escassa em sites e editais.
-    \item Desenvolver um cálculo matemático que permita calcular as probabilidades de ingresso de um aluno.
-    \item Manter a padronização dos dados, pois cada categoria apresentava formatos diferentes: alguns valores eram inteiros, outros decimais e outros percentuais.
-\end{enumerate}
+\section{Limitações e trabalhos futuros}\label{sec:limitacoes}
+As principais limitações são a série histórica curta de uma instituição e a avaliação em uma única divisão temporal. A caracterização das condições das notas de corte, o detalhamento do preenchimento de vagas e a disponibilidade temporal dos atributos também limitam a reprodutibilidade. Os percentuais de ingresso são estimativas exploratórias, cuja calibração depende de avaliação com resultados individuais de candidatos.
 
-Em estudos futuros desta pesquisa, espera-se utilizar outros algoritmos e cálculos mais refinados e comparar os resultados com os atuais que serão coletados futuramente.
+No TCC II, estão previstos o aprofundamento da revisão específica sobre previsão de notas de corte, o detalhamento e a disponibilização dos materiais experimentais e a ampliação da comparação temporal com as estratégias de referência. A avaliação deverá separar seleção de modelos, construção da medida de incerteza e teste final. Os resultados orientarão a escolha do modelo da ferramenta, incluindo a persistência entre as alternativas.
 
-%\label{sec:contribuicoes-do-trabalho}
+A investigação da incerteza deverá examinar a cobertura das previsões e a adequação dos rótulos. A validação do módulo probabilístico e do ajuste de lista de espera será planejada conforme a disponibilidade de resultados de candidatos. Até essa etapa, as saídas têm caráter exploratório e devem ser utilizadas como simulação de cenários.
 
-
-
-%\label{sec:limitacoes}
-
-
-
-
-
-
-
+A avaliação da ferramenta com candidatos deverá examinar a compreensão das informações e sua utilidade na tomada de decisão. A contribuição deste TCC I é a comparação preliminar de abordagens para prever notas de corte, com resultado favorável à persistência, e sua integração a uma ferramenta cuja avaliação terá continuidade no TCC II.

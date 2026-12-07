@@ -1,16 +1,9 @@
 \chapter{Fundamentação teórica}
 \label{cap:fundamentacao-teorica}
-\section{Ensino superior}\label{sec:ensino-superior}
-Do ponto de vista de um cidadão comum, o ensino superior parece simples: apenas mais uma modalidade de educação pela qual o aluno deve passar para se formar e iniciar sua jornada profissional. No entanto, \citeonline{nogueira2017promessas} afirmam que o sistema de ingresso do SISU utiliza uma arquitetura complexa para a seleção e a alocação de suas vagas, o que favorece os candidatos que detêm maior domínio das informações sobre seu funcionamento.
+\section{SISU, informação e notas de corte}\label{sec:ensino-superior}
+\citeonline{nogueira2017promessas} afirmam que o sistema de ingresso do SISU utiliza uma arquitetura complexa para a seleção e a alocação de vagas, favorecendo candidatos com maior domínio das informações sobre seu funcionamento. Essa relação entre acesso à informação e escolha de cursos contextualiza o interesse em organizar dados históricos para apoiar a análise dos candidatos.
 
-O investimento no ser humano como indivíduo capaz de produzir ainda é a principal fonte de crescimento econômico. O ingresso do aluno no ensino superior não é um gasto social passivo, mas um investimento produtivo estratégico, que aumenta a capacidade produtiva do trabalho e acelera a descoberta e a aplicação de novos conhecimentos técnicos \cite{schultz1973capital}.
-
-O papel do ensino superior na sociedade contemporânea é descrito por \cite{santos2011universidade}, que afirma que a universidade é capaz de atravessar crises estruturais impulsionadas pela mercantilização do ensino. Segundo o autor, o ingresso e a democratização do espaço de ensino superior tornam-se condições indispensáveis tanto para a emancipação individual quanto para o desenvolvimento democrático do país.
-
-No entanto, no atual cenário brasileiro, o país vem apresentando um dado preocupante: segundo o Estadão \cite{vieira2024realidade}, apenas 25\% dos alunos saem do ensino médio e ingressam no ensino superior.
-
-A figura 1 mostra que uma grande parcela da população brasileira não possui ensino superior; estima-se que uma em 5 pessoas tenha ensino superior completo.
-
+No contexto do acesso ao ensino superior, o dado apresentado pelo Estadão \cite{vieira2024realidade} indica que apenas 25\% dos alunos saem do ensino médio e ingressam no ensino superior. A Figura \ref{fig:nivel-instrucao} apresenta os níveis de instrução da população, em que se estima que uma em 5 pessoas tenha ensino superior completo.
 \begin{figure}[H]
     \centering
     \Caption{\label{fig:nivel-instrucao} Nível de instrução de pessoas com 25 anos ou mais}
@@ -20,17 +13,8 @@ A figura 1 mostra que uma grande parcela da população brasileira não possui e
         \Fonte{https://fernandonogueiracosta.wordpress.com/2023/12/18/baixo-percentual-da-populacao-com-educacao-superior-alto-numero-absoluto/}
     }
 \end{figure}
-
-% Garante que nenhuma figura da seção anterior passe para a próxima subseção
 \FloatBarrier
-
-\subsection{Consequências da rejeição}
-Na realidade atual do ensino brasileiro, muitos jovens enfrentam desvantagens para ingressar no ensino superior, mas \cite{krawczyk2009ensino} afirma que essa desvantagem começa uma etapa antes, na educação básica. Para grande parte da juventude brasileira, o ensino médio representa o limite máximo de escolarização possível, imposto pela necessidade de inserção no mercado de trabalho e pela fragilidade da formação básica pública.
-É notável que existe uma grande variedade de fatores que podem reduzir as chances de um aluno ingressar no ensino superior. Por exemplo, \cite{montalvao2011estratificacao} afirma que as origens do estudante ainda afetam fortemente suas chances de ingresso.
-Apesar do que pode parecer, os fatores negativos que prejudicam as chances dos alunos do ensino médio não constituem a pior parte: não ingressar no ensino superior pode causar dificuldades ainda mais graves ou, em outras palavras, um "abismo", como afirma \cite{menezes2001educacao} em seu estudo sobre a economia do país, destacando que "O diferencial de salários entre trabalhadores com ensino superior e aqueles com apenas o ensino médio no Brasil está entre os mais elevados do mundo, tornando a ausência de formação universitária o principal determinante da persistência da desigualdade de renda individual." \cite{menezes2001educacao}.
-
-A figura 2 destaca como a falta de ensino superior afeta drasticamente a vida profissional do trabalhador brasileiro, realçando ainda mais a importância de uma formação superior.
-
+A Figura \ref{fig:diferenca-escolaridade} apresenta diferenças salariais por nível de escolaridade, situando a formação superior no contexto das condições de trabalho e renda.
 \begin{figure}[H]
     \centering
     \Caption{\label{fig:diferenca-escolaridade} Diferença salarial por nível de escolaridade}
@@ -40,23 +24,27 @@ A figura 2 destaca como a falta de ensino superior afeta drasticamente a vida pr
         \Fonte{https://www.cnnbrasil.com.br/economia/seu-bolso/empreendedorismo-e-trabalho/trabalhadores-com-ensino-superior-ganham-126-mais-que-menos-escolarizados-diz-pesquisa//}
     }
 \end{figure}
-
 \FloatBarrier
+\section{Aprendizado supervisionado e regressão}\label{sec:mmachine-llearning}
+O aprendizado de máquina é discutido por \citeonline{mitchell1997machine} em termos da melhoria do desempenho de um programa com a experiência. O reconhecimento de padrões e o aprendizado a partir dos dados compõem o contexto apresentado por \citeonline{bishop2006pattern}. Neste trabalho, a tarefa investigada é a regressão: o alvo dos modelos é um valor numérico, a nota de corte de um curso em um semestre futuro.
 
-\subsection{Dificuldade de ingresso}
-A Constituição do Brasil garante que todos tenham direito ao ensino superior, mas a aplicação prática desse direito ainda é um enorme obstáculo a ser superado pela sociedade. \cite{kuenzer2000ensino} afirma que o ensino médio brasileiro permanece preso a uma dualidade que não prepara adequadamente os alunos nem para o exercício profissional nem para prosseguir nos estudos de nível superior, realçando sua ineficácia como ferramenta de preparação.
-Além da situação precária do ensino médio brasileiro, muitos alunos enfrentam outras dificuldades no que diz respeito à preparação para ingressar no ensino superior. \cite{sposito2018pesquisa} ressalta que a sobreposição entre a escolarização na etapa final da educação e a necessidade precoce de inserção laboral impõe aos jovens de camadas populares graves restrições de tempo e recursos.
-Entre as circunstâncias que agravam as dificuldades de ingresso no ensino superior, a falta de compreensão da própria vocação, embora possa ser inicialmente subestimada, aumenta consideravelmente a dificuldade de escolha e ingresso. \cite{bock2010orientacao} afirma que a "vocação inata" é um mito: o jovem não possui uma vocação natural que precisa descobrir. O autor demonstra que a indecisão vocacional é resultado direto da falta de espaços de reflexão básica na escola. Diante da ausência de um processo que conscientize e oriente profissionalmente os alunos do ensino médio, o jovem frequentemente abandona seus interesses reais e faz escolhas por conveniência ou por melhor adaptação imediata, que podem ser pautadas por fatores como nota de corte acessível ou proximidade geográfica.
-
-\section{Machine Learning}\label{sec:mmachine-llearning}
-Com o crescente uso de ferramentas tecnológicas, as organizações e instituições produzem diariamente grandes conjuntos de dados, que contêm informações de grande importância para elas.
-Mitchell \cite{mitchell1997machine}, em sua obra, fundamenta o conceito de \textit{Machine Learning}, afirmando que se trata do estudo de algoritmos computacionais que permitem que programas melhorem automaticamente por meio da experiência. Em conjunto, Bishop \cite{bishop2006pattern} afirma que o reconhecimento de padrões e o \textit{Machine Learning} estão relacionados à identificação de estruturas e regularidades nos dados observados. Contudo, o conceito de \textit{Machine Learning} se adaptou ao longo do tempo e, atualmente, é entendido como um ramo da inteligência artificial que aprende com dados, em vez de depender unicamente de regras programadas, utilizando dados e algoritmos para imitar a aprendizagem humana \cite{tahiru2023machine}.
-Como esclarecido inicialmente, as organizações e instituições produzem diariamente grandes volumes de dados. Com base nessa afirmação, \cite{hastie2009elements} afirma que o papel do \textit{Machine Learning} é extrair padrões e tendências relevantes de grandes volumes de dados, auxiliando sua interpretação; em outras palavras, compreender "o que os dados dizem".
-
-A coleta desses dados tem um papel tão importante quanto os demais. Existem inúmeras formas e técnicas de coleta, algumas mais adequadas a certas situações do que outras. \cite{hastie2009elements} enfatiza que o crescimento massivo e a complexidade dos dados transformam a forma como devem ser extraídos. Atualmente, a coleta ativa de dados, em vez de uma simples ação passiva diante de uma situação, tornou-se uma estratégia central para organizações que buscam vantagens competitivas e decisões estratégicas baseadas em evidências, afirma \cite{provost2013data}. O autor também enfatiza que o uso inteligente dos dados se tornou uma poderosa forma de impulsionar os negócios a novos patamares de competitividade.
+Essa tarefa se diferencia da classificação de candidatos como aprovados ou reprovados. A base utilizada contém observações agregadas por curso e semestre; a previsão produzida pelos regressores se refere ao curso, e não ao resultado individual de um candidato.
 
 \subsection{Construção do modelo}
-A construção do modelo analítico pode ser considerada uma das etapas centrais da ciência de dados e do que diz respeito ao \textit{Machine Learning}, pois traduz dados brutos em representações matemáticas ou computacionais capazes de auxiliar na tomada de decisões, realizar predições e revelar padrões que não são percebidos à primeira vista. Mais do que apenas uma escolha, o desenvolvimento do modelo exige a compreensão do problema, a preparação adequada dos dados e a seleção de uma estrutura compatível com o objetivo.
-Um modelo raramente nasce pronto; quase sempre está inserido em um contexto prático. Para que a modelagem tenha valor e relevância, o problema inicial deve ser estruturado com clareza. Segundo \cite{provost2013data}, o processo de modelagem depende de uma abordagem sistemática de decomposição do problema em etapas, o que permite definir o que será previsto ou estimado, quais variáveis de entrada são relevantes e quais métricas indicam sucesso. Sem esses alinhamentos prévios, a modelagem pode resultar em soluções desconexas do problema.
+A construção do modelo analítico traduz dados brutos em representações matemáticas ou computacionais que podem auxiliar a análise. O processo exige a compreensão do problema, a preparação dos dados e a escolha de uma estrutura compatível com o objetivo. A decomposição do problema e a relação entre dados e decisão orientam a modelagem \cite{provost2013data}; o ajuste dos parâmetros e a função de custo integram a construção de modelos supervisionados \cite{geron2019hands}.
 
-Construir um modelo analítico pode significar estimar uma função ou regra a partir de uma série de observações empíricas, de forma que o modelo capture as relações mais consistentes sem depender apenas do ruído específico da amostra. Na prática, a construção do modelo analítico envolve um ciclo iterativo de ajuste e otimização em relação aos dados disponíveis. As principais etapas em um projeto típico de \textit{Machine Learning} são aprender por meio do ajuste do modelo aos dados e otimizar uma função de custo, como afirma \cite{geron2019hands}. A otimização de uma função de custo orienta o ajuste dos parâmetros do modelo a fim de minimizar o erro entre os valores previstos e os observados.
+\section{Predição temporal e engenharia de atributos}
+Na predição temporal, a previsão para o semestre seguinte utiliza informações observadas até o semestre de origem. Notas anteriores, estatísticas históricas e indicadores de demanda compõem os atributos considerados na pesquisa. A ordem temporal é relevante para que a avaliação represente uma previsão futura, utilizando informações disponíveis no instante da previsão.
+
+O aprendizado estatístico e a construção de modelos relacionam a escolha dos atributos, o ajuste e a avaliação preditiva \cite{hastie2009elements,geron2019hands}.
+
+\section{Estratégias estatísticas de referência}
+A persistência repete a última nota observada, enquanto a média histórica acumulada utiliza as notas anteriores do curso. Essas estratégias constituem os modelos de referência, ou \textit{baselines}, empregados na comparação. Seu desempenho permite avaliar se a maior complexidade dos modelos de ML se traduz em menor erro no recorte estudado.
+
+\section{Métricas de avaliação}
+O erro absoluto médio (MAE) e a raiz do erro quadrático médio (RMSE) são expressos em pontos da nota de corte, enquanto o coeficiente $R^2$ complementa a comparação. Nesta pesquisa, o MAE da validação temporal orienta a seleção entre os modelos de ML.
+
+\section{Incerteza preditiva e limites da simulação}
+A representação da incerteza complementa a previsão pontual da nota. Neste estudo, utiliza-se uma medida de dispersão construída com o histórico do curso e os resíduos de previsão. Essa medida e as faixas denominadas de confiança constituem mecanismos exploratórios para expressar a incerteza associada às projeções.
+
+O módulo complementar transforma a diferença entre a nota informada pelo usuário e a nota prevista em um percentual, utilizando uma distribuição normal e ajustes associados à lista de espera. Sua interpretação como estimativa de ingresso depende dos pressupostos sobre a distribuição dos erros e sobre a relação entre evasão, movimentação da lista e aprovação.

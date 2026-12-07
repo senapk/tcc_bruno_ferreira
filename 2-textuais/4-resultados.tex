@@ -1,10 +1,12 @@
-\chapter{Testes e resultados obtidos}
+\chapter{Resultados preliminares e discussão}
 \label{cap:resultados}
-    Neste capítulo, são apresentados os testes realizados com os modelos de \textit{Machine Learning}, a comparação de desempenho frente aos modelos de referência (\textit{baselines} estatísticos), o processo de calibração da incerteza e os resultados práticos obtidos na simulação de ingresso.
+    Este capítulo apresenta os resultados preliminares da previsão de notas de corte, a comparação com estratégias de referência e a demonstração da ferramenta. A análise compreende o desempenho preditivo, a representação exploratória da incerteza e as saídas do módulo complementar de ingresso.
+
+\section{Amostra e desempenho comparativo}\label{sec:desempenho-observado}
 
     Após as etapas de limpeza, padronização, tratamento de dados e engenharia de atributos temporais, o conjunto final consolidou 517 registros válidos distribuídos entre 106 cursos de graduação da Universidade Federal do Ceará (UFC), abrangendo o período de 2023.1 a 2025.1. A partir da estruturação de pares por semestre, obtiveram-se 411 exemplos supervisionados para modelagem e 106 registros referentes ao último semestre observado (2025.1).
 
-    Para garantir uma avaliação realista da capacidade de generalização temporal, adotou-se um particionamento (\textit{split}) temporal estrito: 311 exemplos de transição anteriores ao último semestre observado compuseram a base de treinamento, enquanto 100 cursos com alvo no semestre 2025.1 formaram o conjunto de validação (\textit{backtest} temporal).
+    Para avaliar a previsão no último semestre disponível, adotou-se um particionamento (\textit{split}) temporal estrito: 311 exemplos de transição anteriores ao último semestre observado compuseram a base de treinamento, enquanto 100 cursos com alvo no semestre 2025.1 formaram o conjunto de validação (\textit{backtest} temporal).
 
     A fim de comparar o desempenho preditivo das abordagens avaliadas, foram testados dois modelos de referência (\textit{baselines} estatísticos) e quatro algoritmos supervisionados de regressão implementados via biblioteca \texttt{scikit-learn}. A Tabela \ref{tab:desempenho-modelos} apresenta a síntese comparativa das métricas de erro e ajuste obtidas na etapa de validação temporal.
 
@@ -28,41 +30,40 @@
 	\Fonte{Autor}
 \end{table}
 
-    Conforme demonstrado na Tabela \ref{tab:desempenho-modelos}, observa-se uma forte inércia temporal nas notas de corte do SISU, evidenciada pelo desempenho do \textbf{Baseline 1 (Persistência)}, que obteve MAE de 6,60 pontos, RMSE de 13,75 pontos e $R^2$ de 0,857. Entre os modelos de aprendizado de máquina treinados, o \textbf{Random Forest Regressor} destacou-se como o algoritmo de melhor desempenho (MAE de 9,70 pontos, RMSE de 14,82 pontos e $R^2$ de 0,834), superando o Baseline 2 (Média Histórica Acumulada) em todas as métricas e sendo selecionado automaticamente pelo \textit{pipeline} para compor o motor preditivo do sistema.
+    A Tabela \ref{tab:desempenho-modelos} mostra que o \textbf{Baseline 1 (Persistência)} apresentou o melhor desempenho entre todas as abordagens avaliadas: MAE de 6,60 pontos, RMSE de 13,75 pontos e $R^2$ de 0,857. O \textbf{Random Forest Regressor} foi o melhor entre os modelos de ML, com MAE de 9,70 pontos, RMSE de 14,82 pontos e $R^2$ de 0,834, superando o Baseline 2. No período avaliado, a persistência apresentou desempenho preditivo superior ao dos modelos de aprendizado de máquina.
 
-    Apesar do aparente melhor desempenho do Baseline 1 em relação ao Random Forest, a escolha do Random Forest se justifica por 2 fatores:
-    \begin{itemize}
-        \item O objetivo da pesquisa é encontrar o melhor modelo de \textbf{Machine Learning}, com maior capacidade de generalização e que consiga aprender padrões nos dados. Por isso, o prefixo ML foi removido propositalmente das linhas do Baseline 1 e do Baseline 2.
+    A seleção do Random Forest para a demonstração considerou apenas os modelos de ML. A vantagem da persistência na comparação geral indica a importância de incluí-la na escolha do modelo da ferramenta na continuidade da pesquisa.
 
-        \item O Baseline de persistência assume que a nota de corte do próximo ano será exatamente igual à nota de corte do ano anterior. No entanto, a persistência não consegue prever tendências de mudança (por exemplo, se um curso está se tornando muito mais popular ou perdendo vagas).
-    \end{itemize}
+    Uma hipótese para o desempenho da persistência é a estabilidade das notas no intervalo observado. Essa hipótese deverá ser investigada por curso e por janela temporal, pois o resultado agregado não permite estabelecer o comportamento de todos os cursos ou de outros períodos.
 
 \section{Modelos de referência (\textit{Baselines} estatísticos)}\label{sec:baselines-estatisticos}
     Os modelos de referência serviram como linha de base para verificar o ganho real dos algoritmos supervisionados frente a heurísticas determinísticas diretas, sendo divididos em duas abordagens:
 
 \begin{itemize}
-    \item \textbf{Baseline 1 — Persistência Ingênua ($c_{t+1} = c_t$):} assume que a nota de corte do próximo semestre repetirá exatamente o valor observado no semestre imediatamente anterior. Apresentou o menor erro médio absoluto (6,60 pontos) e a maior variância explicada ($R^2 = 0,857$). Esse comportamento reflete a estabilidade estrutural da concorrência na maioria dos cursos de um semestre para o outro, embora a heurística seja incapaz de antecipar inflexões causadas por variações na oferta de vagas, evasão ou elasticidade de demanda.
-    \item \textbf{Baseline 2 — Média Histórica Acumulada:} estima o corte futuro pela média expansiva das notas de corte observadas até o semestre $t$. Obteve MAE de 11,25 pontos, RMSE de 18,42 pontos e $R^2$ de 0,744, demonstrando que médias de longo prazo suavizam excessivamente tendências recentes de alta ou queda nas notas de corte.
+    \item \textbf{Baseline 1 — Persistência Ingênua ($c_{t+1} = c_t$):} assume que a nota de corte do próximo semestre repetirá exatamente o valor observado no semestre imediatamente anterior. Apresentou o menor erro médio absoluto (6,60 pontos) e a maior variância explicada ($R^2 = 0,857$) entre as abordagens avaliadas.
+    \item \textbf{Baseline 2 — Média Histórica Acumulada:} estima o corte futuro pela média expansiva das notas de corte observadas até o semestre $t$. Obteve MAE de 11,25 pontos, RMSE de 18,42 pontos e $R^2$ de 0,744, apresentando erro maior que o da persistência no recorte avaliado. A menor resposta da média acumulada às variações recentes constitui uma hipótese para essa diferença.
 \end{itemize}
 
 \section{Algoritmos lineares regularizados}\label{sec:algoritmos-lineares}
     Os modelos lineares foram avaliados utilizando um \textit{pipeline} de pré-processamento composto por imputação pela mediana (\texttt{Simple\allowbreak Imputer}), padronização de escala (\texttt{Standard\allowbreak Scaler}) para atributos numéricos e codificação \textit{One-Hot} (\texttt{OneHotEncoder}) para a variável categórica \texttt{curso}:
 
 \begin{itemize}
-    \item \textbf{ML — Ridge Regression:} aplicando penalização $L_2$ ($\alpha = 10,0$) para mitigar a multicolinearidade entre os \textit{lags} temporais (\texttt{corte\_t}, \texttt{corte\_t\_menos\_1} e médias móveis), o modelo alcançou MAE de 13,77 pontos, RMSE de 17,24 pontos e $R^2$ de 0,776. A linearidade global imposta pelo algoritmo limitou sua capacidade de capturar oscilações abruptas específicas de determinados cursos.
-    \item \textbf{ML — Huber Regressor:} configurado com perda robusta a valores discrepantes ($\alpha = 5,0$), apresentou melhora consistente em relação ao \textit{Ridge}, reduzindo o MAE para 11,40 pontos e o RMSE para 15,61 pontos, com $R^2$ de 0,816. Esse ganho indica a presença de \textit{outliers} pontuais nas séries históricas de notas de corte (como mudanças de peso ou turnos), aos quais o regressor de Huber demonstrou maior resiliência.
+    \item \textbf{ML — Ridge Regression:} aplicando penalização $L_2$ ($\alpha = 10,0$) para mitigar a multicolinearidade entre os \textit{lags} temporais (\texttt{corte\_t}, \texttt{corte\_t\_menos\_1} e médias móveis), o modelo alcançou MAE de 13,77 pontos, RMSE de 17,24 pontos e $R^2$ de 0,776, os maiores erros entre as abordagens comparadas.
+    \item \textbf{ML — Huber Regressor:} configurado com perda robusta a valores discrepantes ($\alpha = 5,0$), apresentou menor erro que o \textit{Ridge}, com MAE de 11,40 pontos, RMSE de 15,61 pontos e $R^2$ de 0,816.
 \end{itemize}
 
 \section{Algoritmos baseados em árvores}\label{sec:algoritmos-arvores}
     Os métodos de \textit{ensemble} baseados em árvores de decisão operaram sobre as variáveis numéricas imputadas e a codificação densa dos cursos, permitindo modelar interações não lineares entre histórico de notas, taxa de evasão e razão ingressantes/vagas:
 
 \begin{itemize}
-    \item \textbf{ML — HistGradientBoosting Regressor:} treinado com profundidade máxima igual a 4 e taxa de aprendizado de 0,05, atingiu MAE de 10,43 pontos, RMSE de 15,31 pontos e $R^2$ de 0,823. Superou tanto os regressores lineares quanto a média histórica acumulada, mostrando boa capacidade de ajuste mesmo em uma base tabular compacta (311 instâncias de treino).
-    \item \textbf{ML — Random Forest Regressor (modelo selecionado):} configurado com 300 estimadores, profundidade máxima igual a 8 e mínimo de 3 amostras por folha, alcançou o melhor desempenho entre todos os modelos de aprendizado de máquina testados, registrando MAE de 9,70 pontos, RMSE de 14,82 pontos e $R^2$ de 0,834. A agregação de múltiplas árvores reduziu a variância das previsões frente a oscilações isoladas, consolidando-o como o algoritmo vencedor para o retreinamento final com 100\% da base supervisionada (411 exemplos).
+    \item \textbf{ML — HistGradientBoosting Regressor:} treinado com profundidade máxima igual a 4 e taxa de aprendizado de 0,05, atingiu MAE de 10,43 pontos, RMSE de 15,31 pontos e $R^2$ de 0,823. Superou tanto os regressores lineares quanto a média histórica acumulada, no conjunto avaliado (311 instâncias de treino), sem superar a persistência.
+    \item \textbf{ML — Random Forest Regressor (modelo selecionado):} configurado com 300 estimadores, profundidade máxima igual a 8 e mínimo de 3 amostras por folha, alcançou o melhor desempenho entre os modelos de aprendizado de máquina testados, com MAE de 9,70 pontos, RMSE de 14,82 pontos e $R^2$ de 0,834. O modelo foi retreinado com 100\% da base supervisionada (411 exemplos) para gerar as projeções da demonstração.
 \end{itemize}
 
-\section{Calibração da incerteza residual e projeção}\label{sec:calibracao-incerteza}
-    Em vez de adotar margens de erro fixas, o sistema utiliza os resíduos absolutos ($|y_{\text{real}} - \hat{y}_{\text{ML}}|$) obtidos pelo modelo \textbf{Random Forest} na validação temporal para calibrar o parâmetro de dispersão $\sigma$ de cada curso. O erro mediano global de calibração registrado foi de 8,39 pontos, combinando em partes iguais (50\% cada) o desvio histórico acumulado do curso e o erro residual observado na validação, respeitando um piso mínimo de 3,00 pontos.
+\section{Representação exploratória da incerteza e projeção}\label{sec:calibracao-incerteza}
+    A medida exploratória de dispersão $\sigma$ de cada curso combina os resíduos absolutos ($|y_{\text{real}} - \hat{y}_{\text{ML}}|$) obtidos pelo modelo \textbf{Random Forest} na validação temporal e o desvio histórico acumulado do curso, em partes iguais (50\% cada), respeitando um piso mínimo de 3,00 pontos. O indicador denominado erro mediano global de calibração foi de 8,39 pontos.
+
+    A Seção \ref{sec:incerteza-metodo} apresenta a construção da medida e a limitação na definição operacional do indicador mediano. A análise a seguir considera os rótulos de confiança como faixas relativas de dispersão.
 
     Com base nos quartis de $\sigma$ (mediana $P_{50}$ e terceiro quartil $P_{75}$), os 106 cursos foram classificados em três níveis de confiança preditiva (\texttt{alta}, \texttt{media} e \texttt{baixa}). A Tabela \ref{tab:amostra-projecoes} ilustra uma amostra das projeções geradas após o retreinamento completo do modelo.
 
@@ -90,12 +91,12 @@
 	\Fonte{Autor}
 \end{table}
 
-    Nota-se na Tabela \ref{tab:amostra-projecoes} que cursos com séries históricas estáveis, como Administração (Integral) ($\sigma = 3,00$) e Arquitetura e Urbanismo ($\sigma = 3,70$), recebem classificação de \textbf{alta confiança}, enquanto cursos que sofreram alterações bruscas de nota de corte ou alta volatilidade recente, como Ciência da Computação (CC) ($\sigma = 30,64$), têm sua faixa de incerteza automaticamente ampliada, evitando recomendações excessivamente otimistas ao candidato.
+    Na Tabela \ref{tab:amostra-projecoes}, Administração (Integral) ($\sigma = 3,00$) e Arquitetura e Urbanismo ($\sigma = 3,70$) recebem classificação de \textbf{alta confiança} por apresentarem menor dispersão calculada, enquanto Ciência da Computação (CC) ($\sigma = 30,64$) apresenta maior dispersão e recebe o rótulo de baixa confiança. Essa classificação decorre da regra de quartis e sua interpretação em termos de cobertura preditiva será avaliada na continuidade da pesquisa.
 
-\section{Avaliação do simulador probabilístico de ingresso}\label{sec:avaliacao-simulador}
-    Para validar a aplicabilidade prática do módulo de apoio à decisão, realizou-se uma simulação utilizando uma nota hipotética de 650,00 pontos, avaliando tanto o ranqueamento geral entre os 106 cursos da instituição quanto um recorte específico na área de Engenharia (22 cursos). A probabilidade de aprovação na chamada regular foi estimada pela função de distribuição acumulada normal $\Phi(Z)$, acrescida de um bônus de movimentação da lista de espera ponderado pela taxa histórica de evasão e pela razão ingressantes/vagas do curso.
+\section{Demonstração exploratória do módulo de ingresso}\label{sec:avaliacao-simulador}
+    Para demonstrar o funcionamento do módulo de apoio à decisão, realizou-se uma simulação utilizando uma nota hipotética de 650,00 pontos, avaliando tanto o ranqueamento geral entre os 106 cursos da instituição quanto um recorte específico na área de Engenharia (22 cursos). O percentual denominado probabilidade de aprovação na chamada regular foi calculado pela função de distribuição acumulada normal $\Phi(Z)$, acrescida de um bônus de movimentação da lista de espera ponderado pela taxa histórica de evasão e pela razão ingressantes/vagas do curso.
 
-    A Tabela \ref{tab:simulacao-engenharia} apresenta um recorte representativo dos resultados obtidos na consulta filtrada para cursos de Engenharia com a nota de 650,00 pontos.
+    A Tabela \ref{tab:simulacao-engenharia} apresenta as saídas da consulta filtrada para cursos de Engenharia com a nota de 650,00 pontos. Os percentuais e rótulos constituem estimativas exploratórias do módulo, cuja calibração empírica permanece como atividade futura. Assim, expressões como ``Passa direto'' e percentuais extremos devem ser interpretados como categorias da simulação, sem garantia de aprovação.
 
 \begin{table}[!h]
 	\centering
@@ -120,12 +121,19 @@
 	\Fonte{Autor}
 \end{table}
 
-    Os resultados da simulação demonstram a sensibilidade do modelo às particularidades de cada curso, destacando-se três comportamentos principais:
+    A simulação ilustra três comportamentos da regra implementada:
 
 \begin{enumerate}
-    \item \textbf{Cenários de aprovação segura:} em cursos como Engenharia de Minas (corte previsto de 622,36) e Engenharia de Pesca (corte previsto de 633,42), a margem positiva superior a 16 pontos aliada a uma incerteza reduzida ($\sigma \le 7,89$) resulta em probabilidade de 100,0\% na chamada regular, orientando o candidato a manter a escolha como primeira opção.
-    \item \textbf{Impacto da incerteza ($\sigma$) e da lista de espera:} embora Engenharia Ambiental e Sanitária apresente corte previsto de 670,00 pontos (-20,00 pontos em relação à nota do aluno), sua elevada dispersão histórica ($\sigma = 30,56$) associada ao histórico de movimentação da fila eleva a probabilidade total estimada para 28,5\%, enquadrando o curso na faixa de \textit{disputa incerta}. Em contrapartida, em Engenharia Mecânica (Russas), mesmo com diferença menor (-9,02 pontos), a baixa volatilidade ($\sigma = 6,83$) restringe a probabilidade total a 15,8\%, sinalizando baixa chance de convocação.
-    \item \textbf{Efeito de borda no ranqueamento geral:} no ranqueamento geral (sem filtro de área), cursos como Secretariado Executivo (corte previsto de 650,34; diferença de -0,34 ponto) e Geologia (corte previsto de 650,84; diferença de -0,84 ponto) ilustram o papel decisivo do bônus de lista de espera: partindo de probabilidades regulares de 48,8\% e 46,9\%, respectivamente, o giro histórico de vagas eleva as chances totais para 54,5\% e 52,6\%, transformando cenários limítrofes em disputas competitivas.
+    \item \textbf{Saídas com percentuais elevados:} em cursos como Engenharia de Minas (corte previsto de 622,36) e Engenharia de Pesca (corte previsto de 633,42), a margem positiva superior a 16 pontos, aliada a uma incerteza reduzida ($\sigma \le 7,89$), resulta em uma saída de 100,0\% para a chamada regular. Esse resultado corresponde à combinação da diferença entre as notas e da dispersão utilizada na simulação.
+    \item \textbf{Impacto da incerteza ($\sigma$) e da lista de espera:} em Engenharia Ambiental e Sanitária, o corte previsto de 670,00 pontos (-20,00 pontos em relação à nota do aluno) e a dispersão utilizada ($\sigma = 30,56$), combinados ao ajuste de lista de espera, produzem uma saída total de 28,5\%, enquadrando o curso na faixa de \textit{disputa incerta}. Em Engenharia Mecânica (Russas), a diferença de -9,02 pontos e a dispersão de $\sigma = 6,83$ resultam em uma saída total de 15,8\%, correspondente ao rótulo de baixa chance.
+    \item \textbf{Efeito de borda no ranqueamento geral:} no ranqueamento geral (sem filtro de área), Secretariado Executivo (corte previsto de 650,34; diferença de -0,34 ponto) e Geologia (corte previsto de 650,84; diferença de -0,84 ponto) ilustram o efeito numérico do bônus de lista de espera. As saídas regulares de 48,8\% e 46,9\% passam a 54,5\% e 52,6\%, respectivamente, após o ajuste, alterando o enquadramento gerado pelo módulo.
 \end{enumerate}
 
-    Dessa forma, a integração entre a regressão supervisionada e a modelagem probabilística calibrada permite transformar dados históricos acadêmicos em recomendações acionáveis, cumprindo o objetivo de auxiliar o estudante na tomada de decisão estratégica durante o processo seletivo.
+    A ferramenta integra previsões de notas de corte, medidas de dispersão e simulação de cenários para uma nota informada pelo candidato. A demonstração permite examinar como essas informações são combinadas e apresentadas.
+
+\section{Limitações da evidência e continuidade}\label{sec:limitacoes-resultados}
+Os resultados são preliminares e se restringem à UFC, ao recorte de 2023.1 a 2025.1 e à divisão temporal utilizada. A generalização da comparação requer avaliações em múltiplos períodos, análise de erros por curso e investigação da variabilidade das diferenças de desempenho. Os critérios de composição dos alvos de validação permanecem como limitação da caracterização da amostra.
+
+A validação utilizada para comparar modelos também forneceu resíduos para a medida de incerteza. Sua avaliação independente deverá examinar a cobertura das previsões e a calibração dos percentuais do módulo complementar com desfechos compatíveis. Em particular, a relação entre evasão e movimentação da lista de espera permanece como hipótese da simulação. A avaliação com candidatos deverá investigar a compreensão das saídas e sua utilidade na tomada de decisão.
+
+A comparação preliminar responde à questão de pesquisa no recorte avaliado: os modelos de ML produziram previsões, e a persistência apresentou menor erro. A continuidade no TCC II investigará a estabilidade dessa comparação, a representação da incerteza e o uso da ferramenta pelos candidatos.

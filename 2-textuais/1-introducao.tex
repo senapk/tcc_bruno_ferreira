@@ -1,35 +1,25 @@
 \chapter{Introdução}
 \label{cap:introducao}
-Esta pesquisa diz respeito ao uso de aprendizado de máquina (AM), ou, em inglês, \textit{Machine Learning} (ML), como ferramenta para auxiliar alunos do ensino médio a ingressar no ensino superior, a fim de melhorar os índices de ingresso. A partir da análise de dados históricos armazenados em bancos de dados e em editais, propõe-se a construção de um modelo preditivo que possa utilizar esses dados para calcular as chances de um aluno ingressar em um curso do ensino superior.
+O ingresso no ensino superior pelo Sistema de Seleção Unificada (SISU) envolve a utilização das notas do Exame Nacional do Ensino Médio (ENEM) e a escolha de cursos pelos candidatos \cite{luz2020sisu}. Compreender as informações do processo seletivo é parte dessa escolha. As assimetrias de acesso à informação e a complexidade dos mecanismos de ingresso constituem dificuldades para os estudantes \cite{barros2015expansao,nogueira2017promessas}.
 
-O uso da tecnologia no cenário da educação vem se mostrando eficaz no auxílio aos alunos de todas as áreas de ensino. Com a diminuição da distância entre os alunos e as novas tecnologias, o acesso ao conhecimento e a análise de desempenho tornaram-se fatores essenciais \cite{fundacaoitau_ia}.
+As informações estão distribuídas em editais e plataformas institucionais, o que exige dos candidatos esforço para localizar e interpretar dados sobre os cursos. Relatos de alunos sobre dificuldades de acesso a essas informações motivaram o levantamento inicial desta pesquisa.
 
-Vive-se em um cenário de centralização da informação, no qual os dados definem a organização social, cultural e econômica contemporânea. O acesso desigual aos dados na sociedade atual gera inúmeros riscos aos indivíduos \cite{castells1999sociedade}.
+Entre as informações consideradas neste trabalho, as notas de corte permitem comparar o histórico dos cursos com a nota de um candidato. Entretanto, uma nota de corte passada não garante o valor que será observado em um processo seletivo futuro. Investigar a previsão desse valor é uma tarefa distinta de estimar a aprovação individual, que envolve condições do processo de seleção não representadas integralmente por dados agregados dos cursos.
 
-O aluno que deseja ingressar de forma gratuita no ensino superior deve primeiro realizar o Exame Nacional do Ensino Médio (ENEM) e depois participar do processo de seleção do Sistema de Seleção Unificada (SISU) \cite{luz2020sisu}. Porém, com as recentes alterações nos mecanismos de ingresso no ensino superior, muitos alunos de camadas populares enfrentam assimetrias no acesso a informações importantes, o que diminui suas chances de ingresso \cite{barros2015expansao}.
+Os dados históricos de notas de corte, vagas, ingressantes e evasão disponibilizados para os cursos da Universidade Federal do Ceará (UFC) compõem o ponto de partida desta investigação. A pesquisa examina se técnicas de aprendizado de máquina (AM), ou \textit{Machine Learning} (ML), conseguem prever notas de corte futuras com desempenho superior ao de estratégias simples, como repetir a última nota observada ou utilizar a média histórica.
 
-Muitos estudantes saem do ensino médio sem saber o que querem cursar ou até sabem qual vocação desejam seguir, mas não têm noção de como fazê-lo, o que os leva, nesse "tempo de estranhamento", a tomar decisões baseadas em percepções superficiais ou "achismo" \cite{coulon2008condicao}.
-
-Não há muitas ferramentas com o intuito de auxiliar alunos durante a fase de ingresso no ensino superior. As informações estão dispersas em editais e portarias, e não há muitas formas de o aluno calcular ou simular suas probabilidades de ingresso.
-
-ML é uma das áreas da ciência da computação que apresentou uma grande evolução na capacidade de cálculo de probabilidades. Dessa forma, demonstra ser uma ferramenta excepcional quando utilizada corretamente no cenário da educação, permitindo calcular tanto as chances de evasão dos alunos quanto seu desempenho \cite{ensaio2022ia_evasao}.
-
-Considerando o que foi apresentado, esta pesquisa visa não apenas calcular as chances de um aluno ingressar no ensino superior, mas também, por meio da análise crítica dos dados coletados, desenvolver um modelo analítico capaz de auxiliá-lo na tomada de decisão, esclarecendo sua percepção da situação em que se encontra.
+O desempenho do aprendizado de máquina é avaliado por comparação com modelos de referência. Essa comparação orienta a interpretação dos resultados e o desenvolvimento da ferramenta de apoio à tomada de decisão.
 
 \section{Problema e motivação}\label{sec:problema-e-motivacao}
-
 \subsection{Problema}
-O ingresso no ensino superior representa, para um aluno do ensino médio, um momento decisivo e de grande tensão em sua trajetória educacional e profissional. Esse momento, porém, muitas vezes é marcado por barreiras e dificuldades que vão muito além do rendimento acadêmico e das provas.
-A desinformação vai muito além de questões básicas, como saber a data da prova ou qual tipo de caneta utilizar: abrange a compreensão de como todo o sistema funciona na prática. O cenário educacional do Brasil tem vários mecanismos de acesso, como ENEM, SISU, PROUNI e FIES, o que o torna complexo. Essa ausência de clareza alimenta o que se pode chamar de "alheamento" em relação à vida universitária. Diante da falta de conhecimento do cotidiano acadêmico, das oportunidades e da disponibilidade de cursos e das perspectivas reais do cenário profissional, o jovem tende a tomar decisões baseadas em impressões superficiais, estereótipos ou pressões externas.
+O problema central é prever notas de corte futuras do SISU a partir de séries históricas agregadas por curso e semestre. O recorte empírico compreende os cursos de graduação da UFC com dados utilizados entre 2023.1 e 2025.1. A previsão dessas notas constitui o foco da avaliação, enquanto a estimativa individual de ingresso é uma funcionalidade complementar, de caráter exploratório.
 
-Na sociedade atual, fortemente centrada em recursos e ferramentas digitais, a ausência de ferramentas tecnológicas voltadas à educação aprofunda essas desigualdades. As tecnologias educacionais têm o potencial de viabilizar o acesso a informações estratégicas e auxiliar o estudante ao longo do ensino médio. Quando essas ferramentas inexistem ou não chegam ao aluno, a preparação e a tomada de decisão ficam restritas ao repertório imediato da escola ou da rede familiar.
+A questão norteadora é: \textbf{Em que medida técnicas de aprendizado de máquina podem prever notas de corte futuras do SISU, a partir de dados históricos, em comparação com estratégias estatísticas de referência?}
 
-Nesse contexto, o problema a ser resolvido pela pesquisa é: \textbf{De que forma se pode desenvolver uma aplicação com técnicas de ML que auxilie alunos no ingresso no ensino superior, calculando suas probabilidades de ingresso?}
+\subsection{Motivação e delimitação}
+A possibilidade de organizar informações históricas e apresentar previsões acompanhadas de estimativas de incerteza motiva o desenvolvimento de uma ferramenta para candidatos. A aplicação proposta utiliza os resultados da investigação para oferecer informações de apoio à tomada de decisão, cuja utilidade será avaliada na continuidade da pesquisa.
 
-\subsection{Motivação}
-Observou-se inicialmente a importância desse tema a partir de relatos de alunos do ensino superior a respeito das dificuldades e da falta de informação durante o ingresso via SISU. A partir desses relatos iniciais, foi realizado um levantamento de dados no Instituto Nacional de Estudos e Pesquisas Educacionais (INEP), no Ministério da Educação (MEC) e na internet em geral. Esse segundo levantamento evidenciou a ausência de ferramentas específicas que utilizem técnicas de ML para auxiliar alunos que desejam ingressar no ensino superior.
-
-A tabela 1, abaixo, demonstra a ausência de ferramentas voltadas especificamente para o ingresso no ensino superior, considerando o contexto educacional do ensino médio. Dessa forma, mostrou-se necessário desenvolver uma aplicação de predição utilizando técnicas de ML para auxiliar alunos do ensino médio a ingressar no ensino superior.
+A Tabela \ref{tab:resumo_ferramentas} apresenta o levantamento exploratório de ferramentas realizado nesta pesquisa, organizado por categoria educacional. As quantidades identificadas caracterizam o conjunto encontrado, sem pretensão de exaustividade.
 
 \begin{table}[htbp]
 \centering
@@ -56,31 +46,17 @@ A tabela 1, abaixo, demonstra a ausência de ferramentas voltadas especificament
 \footnotesize\textit{Fonte:} Elaborado pelo autor (2026) com base no mapeamento de plataformas educacionais, edtechs e iniciativas acadêmicas.
 \end{table}
 
-\section{Objetivo geral}\label{sec:objetivos-gerais}
-O objetivo geral deste trabalho é desenvolver, utilizando técnicas de ML, uma aplicação capaz de auxiliar alunos a ingressar no ensino superior.
+Este trabalho apresenta os resultados preliminares do TCC I, que compreendem a preparação da base, a comparação de modelos em uma divisão temporal e a demonstração de um módulo de simulação. A ampliação da avaliação temporal, a validação das estimativas de incerteza e o estudo da ferramenta com candidatos são atividades previstas para o TCC II.
 
+\section{Objetivo geral}\label{sec:objetivos-gerais}
+Investigar a capacidade de técnicas de aprendizado de máquina na previsão de notas de corte do SISU para os cursos de graduação da Universidade Federal do Ceará, comparando seu desempenho com estratégias estatísticas de referência, visando subsidiar o desenvolvimento de uma ferramenta de apoio à tomada de decisão dos candidatos.
 
 \section{Objetivos específicos}\label{sec:objetivos-especificos}
 \begin{enumerate}
-    \item Realizar uma análise bibliográfica a fim de compreender e analisar o funcionamento do ingresso no ensino superior, considerando os fatores influentes e as teorias relacionadas à questão;
-    \item Identificar quais dados e informações relevantes para o modelo, conforme o levantamento realizado, estão disponíveis para acesso e coleta;
-    \item Selecionar, relacionar e coletar os dados e as informações disponíveis de maior relevância a fim de compor o(s) banco(s) de dados de amostra(s);
-    \item Preparar os conjuntos de dados para treinamento e teste do modelo;
-    \item  Treinar, testar e validar o modelo.
+    \item Identificar os dados históricos disponíveis e os atributos potencialmente relevantes para a previsão das notas de corte do SISU.
+    \item Construir uma base de dados histórica adequada à modelagem preditiva das notas de corte dos cursos de graduação da UFC.
+    \item Investigar e implementar diferentes técnicas de aprendizado de máquina e estratégias estatísticas de referência para a previsão das notas de corte.
+    \item Avaliar comparativamente o desempenho preditivo das abordagens por meio de métricas de erro e estratégias de validação temporal.
+    \item Investigar mecanismos de representação da incerteza associada às previsões.
+    \item Desenvolver uma ferramenta de apoio à tomada de decisão dos candidatos, utilizando as previsões obtidas e suas respectivas estimativas de incerteza.
 \end{enumerate}
-
-
-%Testando o símbolo $\symE$
-
-%\lipsum[5]  % Simulador de texto, ou seja, é um gerador de lero-lero.
-
-%	\begin{alineas}
-%		\item Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc dictum sed tortor nec viverra.
-%		\item Praesent vitae nulla varius, pulvinar quam at, dapibus nisi. Aenean in commodo tellus. Mauris molestie est sed justo malesuada, quis feugiat tellus venenatis.
-%		\item Praesent quis erat eleifend, lacinia turpis in, tristique tellus. Nunc dictum sed tortor nec viverra.
-%		\item Mauris facilisis odio eu ornare tempor. Nunc dictum sed tortor nec viverra.
-%		\item Curabitur convallis odio at eros consequat pretium.
-%	\end{alineas}
-	
-
-	

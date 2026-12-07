@@ -1,72 +1,42 @@
 \chapter{Metodologia}
 \label{cap:metodologia}
-    Neste capítulo, descreve-se a metodologia de pesquisa utilizada neste estudo a fim
-de alcançar os objetivos propostos, a caracterização da pesquisa, os procedimentos para
-a coleta e a análise de dados, a ferramenta e a metodologia de desenvolvimento.
-
-    Esta pesquisa caracteriza-se como aplicada, de abordagem quantitativa e natureza experimental, tendo como objetivo o desenvolvimento de uma aplicação baseada em técnicas de \textit{Machine Learning} para auxiliar estudantes na tomada de decisão sobre o ingresso no ensino superior.
-
-
+A pesquisa adotou uma abordagem quantitativa e aplicada, com comparação experimental em dados históricos, para prever notas de corte futuras dos cursos de graduação da UFC. Foram comparados modelos de ML e estratégias estatísticas de referência. As previsões do modelo de ML selecionado foram integradas a uma ferramenta de apoio aos candidatos.
 
 \section{Natureza da pesquisa}\label{sec:natureza-da-pesquisa}
-Gil \cite{gil2002} define a pesquisa como "o procedimento racional e sistematico que tem como objetivo proporcionar respostas aos problemas que são propostos".
+Gil \cite{gil2002} define a pesquisa como "o procedimento racional e sistematico que tem como objetivo proporcionar respostas aos problemas que são propostos". A natureza aplicada do estudo relaciona-se à geração de conhecimentos voltados a problemas práticos \cite{prodanov2013}. Nesta pesquisa, essa orientação se expressa na investigação da previsão de notas de corte e em seu uso como informação de apoio à decisão.
 
-    Segundo Gil \cite{gil2002}, as motivações que levam à realização de uma pesquisa podem ser classificadas em dois grandes grupos: razões de ordem intelectual, relacionadas ao desejo de conhecer pela própria satisfação de conhecer, e razões de ordem prática, relacionadas ao desejo de conhecer para fazer algo de forma mais eficaz ou eficiente. Para a realização deste estudo, ambas as razões são úteis aos propósitos do autor.
+O estudo compreendeu coleta, preparação dos dados, implementação, comparação dos modelos e demonstração da ferramenta. As atividades previstas para ampliar a avaliação no TCC II são apresentadas ao final do capítulo.
 
-    A pesquisa possui natureza aplicada, com abordagem quantitativa e empírica. De acordo com Prodanov e Freitas \cite{prodanov2013}, a pesquisa aplicada se distingue das demais por objetivar a geração de conhecimentos voltados à solução de problemas práticos e enraizados na sociedade. Esta pesquisa se assemelha a essa definição, pois busca auxiliar estudantes do ensino médio durante o ingresso em um curso de ensino superior.
-
-    A fim de alcançar o objetivo geral, foi necessário coletar informações dispersas em diversas plataformas digitais relacionadas às instituições de interesse. O mapeamento dos dados armazenados e o levantamento das informações deram origem à construção do modelo de ML.
-
-\section{Modelo CRISP-DM}\label{sec:mocelo-crisp}
-    A fim de auxiliar a estruturação do projeto, foi utilizado o modelo de processo CRISP-DM \cite{chapman2000crisp}. A metodologia tem como base um processo cíclico e iterativo. Cada fase do CRISP-DM \cite{chapman2000crisp} tem processos e operações específicos, descritos a seguir:
-
-    \subsection{Idealização do projeto}
-	Como o objetivo deste trabalho é criar um modelo preditivo capaz de calcular as chances de ingresso de um aluno em um curso de ensino superior, diversos fatores devem ser considerados. Por isso, essa primeira fase demanda um grande esforço para compreender os objetivos, os requisitos e as necessidades do projeto.
-
-
-\subsection{Coleta e compreensão dos dados}
-	Nessa etapa do projeto, realiza-se a coleta e a análise dos dados para conhecê-los em profundidade e identificar sua natureza e, por consequência, sua relevância. Isso inclui identificar anomalias, tipos de dados, inconsistências, problemas de qualidade e outros pontos que permitam fazer melhor uso desses dados.
-
-\subsection{Polimento e filtragem dos dados}
-    Esta etapa tem como objetivo preparar e transformar os conjuntos de dados a fim de adequá-los para servir de entrada aos algoritmos de mineração. Também é nessa etapa que se identificam e removem anomalias.
-    
-\subsection{Desenvolvimento do modelo}
-    Nesta etapa, selecionam-se e aplicam-se os algoritmos de mineração, buscando alcançar o melhor resultado possível e documentando todo o processo, desde a geração dos modelos até suas melhores regras.
-
-\subsection{Avaliação e resultados}
-    Nesta etapa, busca-se avaliar se os modelos finais foram aprovados e se os conhecimentos adquiridos foram úteis em sua implantação. Os modelos são analisados de acordo com os parâmetros de qualidade e os objetivos do projeto.
-
-    O processo não necessariamente se encerra na avaliação. Como mostra a figura 3, ele segue um fluxo cíclico: caso o modelo não atenda ao esperado nas avaliações, o processo é retomado e tudo começa novamente.
-
-    \begin{figure}[h!] 
+\section{Organização pelo CRISP-DM}\label{sec:mocelo-crisp}
+A estruturação do projeto utilizou o processo CRISP-DM \cite{chapman2000crisp}, de caráter cíclico e iterativo. A Figura \ref{fig:metologia} apresenta o fluxo adotado. Neste estudo, suas etapas organizam a compreensão do problema, o levantamento dos dados, a preparação, a modelagem e a avaliação preliminar.
+\begin{figure}[h!]
    	    \captionsetup{width=16cm}%Da mesma largura que a figura
 		\Caption{\label{fig:metologia} Fluxo do modelo}
 		\UFCfig{}{
 			\includegraphics[width=\dimexpr\linewidth-6pt\relax]{figuras/Fluxo.png}
 		}{
 			\Fonte{Etapas do \textit{framework} CRISP-DM adaptado}
-		}	
+		}
 	\end{figure}
 
-\section{Idealização do projeto}\label{sec:idealizacao-projeto}
-    A etapa a seguir descreve os principais objetivos do estudo, as áreas de aplicação, as dificuldades notáveis, as ferramentas e as técnicas. Ao final, elabora-se um plano para atingir os objetivos estabelecidos.
+\subsection{Correspondência com os objetivos específicos}
+\begin{enumerate}
+    \item \textbf{Identificar dados e atributos:} levantamento das fontes institucionais e dos dados disponíveis por curso e semestre, descrito na Seção \ref{sec:coleta-de-dados}.
+    \item \textbf{Construir a base histórica:} coleta, limpeza e organização dos registros, descritas na Seção \ref{sec:polimento-e-filtragem-dos-dados}, com a composição da amostra apresentada na Seção \ref{sec:protocolo-temporal}.
+    \item \textbf{Implementar as abordagens:} modelagem supervisionada e definição das duas estratégias de referência, descritas na Seção \ref{sec:desenvolvimento-do-modelo}.
+    \item \textbf{Avaliar o desempenho:} comparação por MAE, RMSE e $R^2$ em divisão temporal, descrita na Seção \ref{sec:protocolo-temporal} e na Tabela \ref{tab:desempenho-modelos}.
+    \item \textbf{Investigar a incerteza:} construção exploratória da medida de dispersão e das faixas de confiança, descrita na Seção \ref{sec:incerteza-metodo} e ilustrada na Tabela \ref{tab:amostra-projecoes}.
+    \item \textbf{Desenvolver a ferramenta:} integração das previsões à simulação, descrita na Seção \ref{sec:ferramenta-metodo}. A Tabela \ref{tab:simulacao-engenharia} apresenta exemplos de suas saídas.
+\end{enumerate}
 
-\subsection{Determinar objetivos}
-    A princípio, estabeleceu-se que seriam utilizadas as notas de todas as instituições com acesso via SISU no estado do Ceará, mas depois a amostra foi reduzida às notas da Universidade Federal do Ceará, para centralizar melhor os dados a serem coletados e otimizar o esforço de coleta e análise. No contexto ideal, a instituição de ensino deveria formar todos os seus alunos, mas, no mundo real, as taxas de desistência chegam a alcançar até 60\%, segundo o SEMESP \cite{semesp2025}. Parte da razão desses índices diz respeito à falta de identificação do aluno com o curso escolhido, afirma Nierotka \cite{Nierotka2023}.
+\section{Delimitação e decisões adotadas}\label{sec:idealizacao-projeto}
+A pesquisa foi delimitada aos cursos da UFC para centralizar os dados e otimizar o esforço de coleta e análise.
 
-    Dessa forma, pode-se estabelecer que o principal objetivo deste trabalho é testar e aplicar técnicas de ML para calcular as chances de um aluno ingressar no ensino superior, auxiliando mais alunos a encontrar o curso ideal para sua formação.
+O alvo é a nota de corte de um curso no semestre seguinte. A unidade de análise é o par curso--semestre, e os atributos utilizados são agregados. Evasão e demanda integram o conjunto de informações investigadas por seu potencial preditivo.
 
-    \subsection{Dificuldades notáveis}
-     De que dados a pesquisa precisa? Essa é, a princípio, a primeira e maior dificuldade identificada em seu planejamento. Definir quais dados são necessários constitui a questão central, pois a definição e a seleção dos dados a serem coletados são pilares críticos para a eficácia do modelo preditivo, afirma Zha \cite{zha2023datacentric}.
-     Onde encontrar os dados seria, de forma lógica, a segunda maior dificuldade. No cenário em que já se sabe o que deve ser coletado, identificar onde obter esses dados torna-se a questão principal. Como são informações relacionadas à educação e valores que podem ser afetados por fatores externos, como mudanças na economia ou grandes crises, a exemplo de uma pandemia, a escolha de uma ou mais fontes mostra-se de grande importância.
-     Ambas as questões foram resolvidas principalmente com os Painéis de Indicadores da Graduação, uma plataforma de acesso público que contém os principais indicadores numéricos necessários para a pesquisa, como taxa de evasão por semestre, notas de corte e ingressantes por semestre.
-
-     \subsection{Ferramentas e técnicas}
-     Sobre as ferramentas e técnicas utilizadas, o projeto combina planilhas para organização tabular inicial e Google Colab para execução em Python, estruturando uma modelagem supervisionada com engenharia de atributos temporais, validação sem vazamento de dados e simulação probabilística de ingresso.
-
-     Um editor de planilhas é um \textit{software} ou aplicativo digital usado para organizar, armazenar, calcular e analisar dados em formato de tabelas. Ele permite armazenar e organizar grandes quantidades de dados simples, como notas, nomes, datas e valores.
-
-     \begin{figure}[H]
+\subsection{Ferramentas e técnicas}
+O projeto utilizou planilhas para a organização tabular inicial e Google Colab para a execução em Python, com as bibliotecas \texttt{pandas}, \texttt{numpy}, \texttt{scikit-learn} e \texttt{scipy}. As Figuras \ref{fig:ferramenta-planilha} e \ref{fig:ferramenta-colab} ilustram os ambientes de trabalho.
+\begin{figure}[H]
     \centering
     \Caption{\label{fig:ferramenta-planilha} Ferramenta de edição de planilha}
     \UFCfig{}{
@@ -75,13 +45,8 @@ Gil \cite{gil2002} define a pesquisa como "o procedimento racional e sistematico
         \Fonte{https://docs.google.com/spreadsheets/u/0/}
     }
 \end{figure}
-
-% Garante que nenhuma figura da seção anterior passe para a próxima subseção
 \FloatBarrier
-
-     Google Colab é uma plataforma gratuita que opera na nuvem, baseada em \textit{notebooks} Jupyter, que permite escrever e executar códigos em Python diretamente pelo navegador, sem a necessidade de instalação no computador. É ideal para trabalhar com Python, ciência de dados e inteligência artificial sem configurações complexas, permitindo manipular grandes bases de dados, criar gráficos e usar bibliotecas populares já pré-instaladas.
-     
-         \begin{figure}[H]
+\begin{figure}[H]
     \centering
     \Caption{\label{fig:ferramenta-colab} Ferramenta Google Colab}
     \UFCfig{}{
@@ -90,30 +55,22 @@ Gil \cite{gil2002} define a pesquisa como "o procedimento racional e sistematico
         \Fonte{https://colab.research.google.com}
     }
 \end{figure}
-
-% Garante que nenhuma figura da seção anterior passe para a próxima subseção
 \FloatBarrier
 
-    
 \section{Coleta e compreensão dos dados}\label{sec:coleta-de-dados}
+\subsection{Fontes e recorte}
+A coleta utilizou os Painéis de Indicadores da Graduação da UFC, disponibilizados em uma plataforma Microsoft Power BI, e editais oficiais do SISU \cite{brasil2010sisu}. Os painéis disponibilizavam informações dos semestres 1 e 2 de 2013 até 2025. A amostra utilizada compreende 2023.1 a 2025.1, com extração em grande parte manual e organização por curso e semestre.
 
-    Nessa etapa do estudo, o ideal é conhecer mais profundamente a fonte de dados, seus atributos e aspectos relevantes, o que inclui a identificação de anomalias, tipos dos dados, quantidade de registros, entre outros.
+A pesquisa utiliza dados referentes ao período de 2023 a 2025. Os resultados da comparação se restringem a esse intervalo.
 
-\subsection{Coleta}
-    A princípio, a amostra da pesquisa abrangeria as maiores instituições de ensino superior do país, mas, devido ao grande volume de dados que precisariam ser coletados e trabalhados, foi reduzida a uma instituição. Apesar da redução, manteve-se um grande volume de dados a serem trabalhados de forma mais minuciosa e com maior confiança. A instituição pesquisada disponibiliza gratuitamente uma plataforma digital chamada Painéis de Indicadores da Graduação, um banco de dados que opera na plataforma Microsoft Power BI. Nela, são armazenados os dados relevantes à graduação dos semestres 1 e 2, de 2013 até 2025. Para obter melhores resultados, foi utilizada uma amostra apenas dos anos de 2023 até 2025. Essa escolha é justificada por eventos relacionados diretamente ao sistema de seleção, como a alteração que permite aos alunos utilizar as notas das últimas 3 provas do ENEM \cite{uol2025mec}, e pela pandemia que assolou o país \cite{werneck2020pandemia}.
-    
-    Os demais dados importantes para a realização da pesquisa estavam dispersos em vários editais oficiais do SISU \cite{brasil2010sisu} ao longo dos anos de 2023 até 2025. A amostra trabalhada no arquivo \texttt{CSV} consolidado abrange o período de 2023 até 2025 \cite{brasil2009portariaenem}, com divisão temporal dinâmica definida pelo \texttt{ultimo\_semestre} presente na base. A extração ocorreu em grande parte de forma manual, com organização inicial por curso e semestre.
+\subsection{Atributos disponíveis}
+Os dados coletados incluem cursos, notas de corte, número de vagas, ingressantes e taxa de evasão. As notas anteriores compõem o histórico do alvo; vagas e ingressantes integram indicadores de demanda; a evasão foi considerada um atributo potencialmente relevante e também utilizada pelo módulo complementar.
 
-    Os dados coletados foram: cursos, por serem o conceito central da aplicação; notas de corte, com as quais é possível realizar o cálculo que permitirá prever as chances do aluno; número de vagas e de ingressantes, que auxilia no cálculo do grau de competitividade do curso; taxa de evasão, que permite uma melhor análise das chances de o aluno entrar na fila de espera; entre outros dados de importância para a pesquisa.
+A comparação entre cursos depende das condições de observação da nota de corte, como modalidade de concorrência, chamada, campus, turno e semestre. A caracterização incompleta dessas condições limita a interpretação conjunta das observações.
 
-    
-\section{Polimento e filtragem dos dados}\label{sec:polimento-e-filtragem-dos-dados}
-
-\subsection{Remoção}
-Essa tarefa, a princípio, não estava prevista no plano original da pesquisa, mas, com o progresso do projeto, observou-se a irrelevância de alguns conjuntos de dados coletados nas amostras. Esses dados não teriam uso efetivo na aplicação de ML ou afetariam ativamente o resultado final.
-
-Após algumas análises, concluiu-se que alguns atributos seriam excluídos. A tabela 2, abaixo, apresenta uma lista dos atributos coletados que não foram utilizados.
-
+\section{Preparação da base histórica}\label{sec:polimento-e-filtragem-dos-dados}
+\subsection{Atributos removidos}
+Durante o pré-processamento, foram excluídos os atributos apresentados na Tabela \ref{tab:atributos-removidos}.
 \begin{table}[!h]
 	\centering
 	\captionsetup{width=7cm}
@@ -132,13 +89,14 @@ Após algumas análises, concluiu-se que alguns atributos seriam excluídos. A t
 	\end{tabular}
 \end{table}
 
-\subsection{Limpeza}
-    Nessa tarefa, foram feitas correções nos dados de acordo com as verificações de qualidade. Foram realizadas alterações nos nomes das colunas, com remoção de acentos, e padronizados os formatos numéricos (vírgula decimal e sinal de percentual). Registros sem nota de corte válida são filtrados para a construção do conjunto supervisionado; taxas de evasão fora de $[0\%, 100\%]$ são convertidas em ausentes e imputadas pela mediana do curso (ou geral), enquanto lacunas em \texttt{vagas} são recuperadas pela paridade do semestre (\texttt{.1} ou \texttt{.2}) do curso, e os demais valores ausentes numéricos são tratados por \texttt{SimpleImputer(strategy='median')} dentro do \textit{pipeline} de \textit{Machine Learning}.
+\subsection{Limpeza e tratamento de ausências}
+Foram removidos os acentos dos nomes das colunas e padronizados os formatos numéricos, incluindo vírgula decimal e sinal de percentual. Registros sem nota de corte válida foram filtrados para a construção do conjunto supervisionado. Taxas de evasão fora de $[0\%, 100\%]$ foram convertidas em ausentes e imputadas pela mediana do curso ou, na ausência dessa referência, pela mediana geral. Lacunas em \texttt{vagas} receberam tratamento por curso e semestre, considerando a paridade (\texttt{.1} ou \texttt{.2}). Os demais valores numéricos ausentes foram tratados com \texttt{SimpleImputer(strategy='median')} no \textit{pipeline}.
 
+A regra específica de preenchimento de vagas ainda não está suficientemente caracterizada para permitir sua reprodução. Também permanece em aberto a delimitação temporal das observações utilizadas no cálculo das medianas e das demais estatísticas de preparação. Essa limitação impede assegurar que todo o pré-processamento esteja restrito às informações disponíveis antes do alvo.
 
 \subsection{Organização}
-    Essa tarefa teve como intuito organizar o volume de dados de forma a facilitar o acesso e a pesquisa, permitindo que tanto o algoritmo quanto uma pessoa conseguissem navegar ou buscar dados específicos de forma eficiente. As informações a respeito da organização dos atributos são apresentadas na figura 6.
-         \begin{figure}[H]
+A base foi organizada por curso e semestre para permitir consulta e composição dos exemplos supervisionados. A Figura \ref{fig:organiza} apresenta a organização dos dados em formato tabular. Os dados foram consolidados em um arquivo \texttt{CSV}, e a divisão temporal foi definida pelo \texttt{ultimo\_semestre} presente na base.
+\begin{figure}[H]
     \centering
     \Caption{\label{fig:organiza} Organização dos dados em planilha}
     \UFCfig{}{
@@ -147,36 +105,45 @@ Após algumas análises, concluiu-se que alguns atributos seriam excluídos. A t
         \Fonte{Autor}
     }
 \end{figure}
-
-% Garante que nenhuma figura da seção anterior passe para a próxima subseção
 \FloatBarrier
-    
-    
-\section{Desenvolvimento do modelo}\label{sec:desenvolvimento-do-modelo}
 
-A etapa de modelagem consiste na abstração por meio de práticas matemáticas, estatísticas e computacionais, cujo objetivo é transformar os dados históricos brutos em estruturas lógicas capazes de gerar previsões confiáveis. No projeto, o ciclo de vida da modelagem preditiva foi estruturado em quatro fases sequenciais:
+\section{Desenvolvimento dos modelos}\label{sec:desenvolvimento-do-modelo}
+\subsection{Engenharia de atributos e alvo}
+Para cada curso no semestre $t$, os atributos temporais foram construídos para estimar a nota de corte do semestre seguinte ($\hat{c}_{t+1}$). Os atributos incluem cortes recentes ($c_t, c_{t-1}, c_{t-2}$), média e desvio-padrão expansivos, variação semestral ($\Delta c_1$), taxa de evasão, razão entre ingressantes e vagas e paridade do semestre subsequente.
 
-\begin{enumerate}
-    \item \textbf{Limpeza e padronização dos dados:} conversão de tipos numéricos, remoção de inconsistências e imputação controlada de valores ausentes.
-    \item \textbf{Engenharia de atributos temporais:} extração de inconsistências, janelas expansivas e indicadores de demanda capazes de analisar tendências e anomalias.
-    \item \textbf{Formalização matemática e aprendizado supervisionado:} treinamento e comparação dos algoritmos de regressão combinados.
-    \item \textbf{Validação temporal:} avaliação fora da amostra, respeitando a ordem temporal dos dados, para selecionar o melhor modelo e calcular a confiança das previsões.
-\end{enumerate}
+A construção dos atributos foi orientada pelo uso do histórico anterior ao alvo. A disponibilidade temporal de evasão e ingressantes e o tratamento de históricos incompletos permanecem como pontos a esclarecer na caracterização do conjunto de dados.
 
-Antes da etapa de treinamento, o conjunto de dados passa por um rigoroso processo de saneamento para mitigar anomalias e preservar a integridade da base:
+\subsection{Abordagens comparadas}
+Foram avaliados quatro regressores de aprendizado de máquina: Ridge, Huber, Random Forest e HistGradientBoosting. As estratégias estatísticas de referência foram persistência, que utiliza a última nota de corte observada, e média histórica acumulada. A comparação entre essas abordagens constitui o eixo da investigação.
 
-\begin{enumerate}
-    \item \textbf{Valores inválidos ou inconsistências graves:} taxas de evasão inválidas são convertidas em valores nulos e imputadas pela mediana histórica do respectivo curso.
-    \item \textbf{Perdas informacionais em colunas estruturais:} lacunas na oferta de vagas são recuperadas respeitando a última nota do respectivo semestre.
-\end{enumerate}
+Para os modelos lineares, foram utilizadas imputação pela mediana, padronização dos atributos numéricos e codificação \textit{one-hot} dos cursos. Para os modelos baseados em árvores, foram utilizados atributos numéricos imputados e codificação densa dos cursos. Os parâmetros e os resultados são apresentados no Capítulo \ref{cap:resultados}.
 
-Diferentemente de abordagens baseadas em pesos fixos, o projeto formula a projeção da nota de corte como um problema de aprendizado supervisionado. Para cada curso no semestre $t$, o modelo utiliza apenas informações observadas até $t$, como os cortes recentes ($c_t, c_{t-1}, c_{t-2}$), a média e o desvio-padrão expansivos, a variação semestral ($\Delta c_1$), a taxa de evasão, a razão entre ingressantes e vagas e a paridade do semestre subsequente, para estimar a nota de corte do próximo processo seletivo ($\hat{c}_{t+1}$). O \textit{pipeline} compara quatro modelos de aprendizado de máquina com modelos de referência estatísticos e seleciona, entre os modelos de aprendizado de máquina, aquele com menor erro médio absoluto (MAE) na validação temporal.
+A seleção para a demonstração foi restrita aos modelos de ML e utilizou o menor MAE na validação temporal, resultando na escolha do Random Forest. A comparação de desempenho incluiu também as estratégias de referência.
 
-A partir da nota de corte projetada pelo modelo vencedor ($\hat{c}_{t+1}$) e da incerteza calibrada ($\sigma$) — obtida pela combinação equitativa entre a dispersão histórica do curso e o erro residual absoluto observado no conjunto de teste —, calcula-se o escore padronizado $Z$ do candidato:
+\section{Protocolo de avaliação temporal}\label{sec:protocolo-temporal}
+O conjunto consolidado contém 517 registros válidos de 106 cursos, abrangendo 2023.1 a 2025.1. A estruturação por semestres resultou em 411 exemplos supervisionados e 106 registros do último semestre observado. A avaliação utilizou 311 exemplos de treinamento anteriores ao alvo e 100 cursos com alvo em 2025.1 na validação temporal.
 
+O MAE foi utilizado na seleção entre os regressores de ML; RMSE e $R^2$ complementaram a comparação com as estratégias de referência. A avaliação foi realizada em uma divisão temporal, correspondente ao último semestre disponível.
+
+A mesma validação foi utilizada para selecionar o modelo de ML e obter os resíduos empregados na medida de incerteza. Por isso, esse conjunto não constitui um teste final independente da seleção e da construção dessa medida.
+
+\section{Representação exploratória da incerteza}\label{sec:incerteza-metodo}
+A medida exploratória de dispersão combina, em partes iguais (50\% cada), o desvio histórico acumulado do curso e o erro residual absoluto observado na validação do Random Forest, respeitando um piso de 3,00 pontos. O indicador denominado erro mediano global de calibração foi de 8,39 pontos. Sua definição operacional permanece insuficiente para distinguir se o valor resume os resíduos ou a medida combinada, o que limita sua interpretação.
+
+Os quartis de $\sigma$ (mediana $P_{50}$ e terceiro quartil $P_{75}$) foram utilizados para atribuir rótulos de confiança aos 106 cursos. Esses rótulos expressam faixas relativas de dispersão definidas pela regra da ferramenta. A investigação de sua cobertura será realizada na continuidade da pesquisa.
+
+\section{Ferramenta e módulo complementar de simulação}\label{sec:ferramenta-metodo}
+A ferramenta integra a previsão do Random Forest à comparação com uma nota hipotética de candidato. A partir da nota projetada ($\hat{c}_{t+1}$) e da medida de dispersão ($\sigma$), calcula-se o escore padronizado:
 \begin{equation}
     \label{eq:indices}
     Z = \frac{\text{Nota}_{\text{aluno}} - \hat{c}_{t+1}}{\sigma}
 \end{equation}
 
-Por meio da função de distribuição acumulada normal ($\Phi(Z)$), o algoritmo calcula a probabilidade de o aluno ingressar na chamada regular, expressando-a em uma escala de $0\%$ a $100\%$. Enquanto a maioria dos simuladores convencionais utiliza métodos lineares, apenas comparando a nota do aluno com a nota de corte, o projeto trabalha com o conceito de lista de espera: quando $\text{Nota}_{\text{aluno}} < \hat{c}_{t+1}$, calcula-se um aumento nas chances de ingresso causado pela taxa de evasão, pela flexibilidade de ingresso do curso e por um fator de decaimento proporcional à proximidade do corte, permitindo gerar uma recomendação estratégica para o estudante.
+O módulo aplica a função de distribuição acumulada normal ($\Phi(Z)$) e expressa a saída em uma escala de $0\%$ a $100\%$. Quando $\text{Nota}_{\text{aluno}} < \hat{c}_{t+1}$, aplica-se um ajuste associado à evasão, à flexibilidade de ingresso e a um fator de decaimento proporcional à proximidade do corte. Essa regra constitui uma aproximação exploratória para a simulação da lista de espera.
+
+A demonstração com nota de 650,00 pontos é apresentada na Seção \ref{sec:avaliacao-simulador}. Os percentuais e rótulos constituem estimativas exploratórias produzidas pelo módulo, cuja calibração empírica permanece como atividade futura.
+
+\section{Limitações e atividades previstas para o TCC II}\label{sec:continuidade-metodo}
+A avaliação abrange uma instituição, uma série curta e uma divisão temporal. A diferença entre 106 cursos consolidados e 100 alvos de validação, a caracterização das condições das notas de corte e os pontos em aberto no pré-processamento limitam a generalização e a reprodutibilidade dos resultados.
+
+Para o TCC II, estão previstas a ampliação da revisão bibliográfica específica; o detalhamento dos critérios de composição da base e das regras de pré-processamento; a disponibilização dos materiais experimentais; a avaliação em outras janelas temporais; a separação entre seleção, calibração e teste; a investigação da cobertura da incerteza; e a avaliação da ferramenta com candidatos. A validação de percentuais de ingresso depende da disponibilidade de desfechos compatíveis.
