@@ -1,0 +1,182 @@
+\chapter{Metodologia}
+\label{cap:metodologia}
+    Neste capítulo, foi descrita a metodologia de pesquisa utilizada nesse estudo a fim
+de alcançar os objetivos propostos, a caracterização da pesquisa, os procedimentos para
+a coleta e análise de dados, a ferramenta e metodologia de desenvolvimento.
+
+    Esta pesquisa caracteriza-se como aplicada, de abordagem quantitativa e natureza experimental, tendo como objetivo o desenvolvimento de uma aplicação baseada em técnicas de \textit{Machine Learning} para auxiliar estudantes na tomada de decisão sobre o ingresso no ensino superior.
+
+
+
+\section{Natureza da pesquisa}\label{sec:natureza-da-pesquisa}
+Gil\cite{gil2002} determina que a pesquisa é definida como "o procedimento racional e sistematico que tem como objetivo proporcionar respostas aos problemas que são propostos".
+
+    Segundo Gil \cite{gil2002} as motivações que levam a realizar uma pesquisa podem ser classificadas como dois grandes grupos denominados como razões de ordem intelectual, no qual se afirma o desejo ou vontade de conhecer via a propria satisfação de conhecer e de razões de ordem pratica. Mas tambem, se afirma o desejo de se conhecer com vistas a fazer algo de forma mais eficaz ou eficiente, para a ciração deste estudo ambas as razões sao uteis aos propositos do autor.
+
+    A pesquisa possui uma natureza aplicada com abordagem em quantitativa e empirica de acordo com Prodanov e Freitas \cite{prodanov2013} a pesquisa aplicada se distigue das demais por objetivar a geração de conhecimentos que são voltados a uma solução de problemas praticos e enraizados da sociedade. Esta pesquisa se assemelha a tal definição pois busca trazer um auxilio aos estudantes de ensino medio durante a ingressão de um curso de ensino superior. 
+
+    Afim de alcançar o objetivo geral, foi necessario coletar diversas informações espalhadas por diversas plataformas digitais relacionadas a instituições de interesse. O mapeamento dos dados armazenados e o levantamento das informações deram origem à construção do modelo ML.
+
+\section{Modelo CRISP-DM}\label{sec:mocelo-crisp}
+    Afim de auxiliar a estruturação do projeto foi-se utilizado o modelo de processo CRISP-DM\cite{chapman2000crisp}. A metodologias tem como base um processo ciclico e interativo. Cada fase do CRISP-DM\cite{chapman2000crisp} tem processos e operações especificas que serão descritas a seguir:
+
+    \subsection{Idealização do projeto}
+	Como o objetivo desse trabalho é criar um modelo preditivo capaz de calcular as chances de ingressão de um aluno que deseja entrar em um curso de ensino superior, uma enorme leva de fatores deve ser levada em consideração, por isso essa primeira fase demanda um enorme esforço para poder compreender os objetivos, requisitos e as necessidades do projeto.
+
+
+\subsection{Coleta e compreensão dos Dados}
+	Nessa etapa do projeto, é realizado uma coleta e analise dos dados visando conhecelos e analisalos de forma profunda afim de identificar sua natureza e por consequencia a sua relevancia, isso incluir identificar anomalias, tipo dos dados, inconsistencias, problemas de qualidade e outros pontos que permitam fazer melhor uso desses dados.
+
+\subsection{Polimento e Filtragem dos Dados}
+    Esta etapa tem como objetivo preparar, transformar os conjuntos de dados afim de adequalos para servir de entrada para os algoritimos de mineração. Tambem é nessa etapa na qual é feita a identificação e remoção de anomalias.
+    
+\subsection{Desenvolvimento do Modelo}
+    Nesta etapa seleciona-se e se aplica os algoritmos de mineração buscando alcançar o melhor resultado possível, documentando todo o processo desde a geração dos modelos ate suas melhores regras.
+
+\subsection{Avaliação e resultados}
+    Esta etapa buscase avaliar se os modelos finais foram aprovados e se os conhecimentos adquiridos foram uteis na sua implantação. Buscando analisar os modelos de acordo com os parametros de qualidade e objetivos do projeto.
+
+    O processo não necessariamente se encerra na avaliação, como é mostrado na figura 3, todo o processo segue um fluxo ciclico, onde caso o modelo não esteja de acordo com o esperado nas avaliações o processo se cicla e tudo começa novamente.
+
+    \begin{figure}[h!] 
+   	    \captionsetup{width=16cm}%Da mesma largura que a figura
+		\Caption{\label{fig:metologia} Fluxo do modelo}
+		\UFCfig{}{
+			\includegraphics[width=16cm]{figuras/Fluxo.png}
+		}{
+			\Fonte{Etapas do Framework CRISP-DM Adaptado}
+		}	
+	\end{figure}
+
+\section{Idealização do projeto}\label{sec:idealizacao-projeto}
+    A etapa a seguir descreve os principais objetivos do estudo, areas de aplicação, dificuldades notaveis, ferramentas e tecnicas. Onde ao fim se idealiza um plano projetado para atingir os objetivos estabelecidos. 
+
+\subsection{Determinar objetivos}
+    A principio foi pre estabelecido que iria ser utilizados as notas de todas as instituições de acesso via SISU no estado do Ceará, mas depois tal amostra veio a ser reduzida apenas para as notas da instituição Universidade Federal do Ceará para temos uma centralização melhor dos dados que devem ser coletados e evitar perca de tempo em partes não essenciais da pesquisa. No contexto ideal, a instituição de ensino deveria formar todos os seus alunos, mas no mundo real as taxas de desistencia chegam a alcançar ate 60\% SEMESP \cite{semesp2025} parte da razão desses indices se diz respeito a falta de identificação do aluno com o curso escolhido afirma NIEROTKA \cite{Nierotka2023}.
+
+    Dessa forma, pode se estabelecer que o principal objetivo desse trabalho, para auxiliar os alunos, é testar e aplicar tecnicas de ML para calcular as chances de um aluno ingressar no ensino superior, dessa forma auxiliando que mais alunos encontrem o curso ideal para sua formação. 
+
+    \subsection{Dificuldade notaveis}
+     O que precisa? Essa é a principio a maior e primeira dificuldade que se idealiza ao planejar a pesquisa, onde podemos achar, uma curta resposta seria "dados", porem quais devem ser esses dados é a questão, afinal a definição e seleção dos dados a serem coletados constitui o pilar crítico para a eficácia do modelo preditivo afirma ZHA \cite{zha2023datacentric}. 
+     Onde encontrar seria de forma logica a segunda maior dificuldade, no cenario na qual sabe o que deve ser coletado, onde esses dados devem ser coletados se torna a maior questao no momento, por serem informações relacionadas a educação e valores que podem ser afetados por forças externas como mudanças na economia ou ate grandes crises como uma pandemia, a importancia de uma ou mais fontes se mostra de inimaginavel importancia. 
+     Para a felicidade do autor ambas questões foram resolvidas principalmente com os Paineis de Indicadores da Graduação, uma plataforma de acesso publico contendo os principais indicadores numericos necessarios para a pesquisa, como taxa de evasão por semestre, notas de corte e ingressantes por semestre.
+
+     \subsection{Ferramentas e Tecnicas}
+     Sobre as ferramentas e técnicas utilizadas, o projeto combina planilhas para organização tabular inicial e Google Colab para execução em Python, estruturando uma modelagem supervisionada com engenharia de atributos temporais, validação sem vazamento de dados e simulação probabilística de ingresso.
+
+     Um editor de planilhas é um software ou aplicativo digital usado para organizar, armazenar, calcular e analisar dados em formato de tabelas, utilizado para armazenar e organizar grandes quantidades de dados simples como: notas, nomes, datas ou valores. 
+
+     \begin{figure}[H]
+    \centering
+    \Caption{\label{fig:ferramenta-planilha} Ferramenta de edição de planilha}
+    \UFCfig{}{
+        \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figuras/editor-planilha-dados.png}
+    }{
+        \Fonte{https://docs.google.com/spreadsheets/u/0/}
+    }
+\end{figure}
+
+% Garante que nenhuma figura da seção anterior passe para a próxima subseção
+\FloatBarrier
+
+     Google Colab é uma plataforma gratuita que opera na nuvem, baseada em notebooks Jupyter, que permite escrever e executar códigos em Python diretamente pelo navegador, sem precisar instalar nada no seu computador é Ideal para se trabalhar com Python, ciência de dados e inteligência artificial sem complicação de configuração, permitindo manipular grandes bases de dados, criar gráficos e usar bibliotecas populares já pré-instaladas.
+     
+         \begin{figure}[H]
+    \centering
+    \Caption{\label{fig:ferramenta-colab} Ferramenta Google Colab}
+    \UFCfig{}{
+        \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figuras/ferramenta-colab.png}
+    }{
+        \Fonte{https://colab.research.google.com}
+    }
+\end{figure}
+
+% Garante que nenhuma figura da seção anterior passe para a próxima subseção
+\FloatBarrier
+
+    
+\section{Coleta e compreensão dos Dados}\label{sec:coleta-de-dados}
+
+    Nessa etapa do estudo, o ideal é conhecer mais profundamente a fonte de dados, seus atributos e aspectos relevantes, o que inclui a identificação de anomalias, tipos dos dados, quantidade de registros, entre outros.
+
+\subsection{Coleta}
+    A principio a amostra da pesquisa iria abranger as maiores instituições de ensino superior do pais mas, devido ao enorme fluxo de dados deveriam ser coletados e trabalhados, tal amostra foi reduzida para apenas uma instituição o que apesar da enorme redução ainda manteve um grande volume de dados a serem trabalhados, agora, de forma mais minuciosa e de maior confiança. A instituição pesquisada disponibiliza de forma gratuita uma plataforma digital chamada de Paineis de Indicadores da Graduação, é um banco de dados que atua na plataforma Microsoft Power Bi, la é guardado os dados relevantes a graduação dos semestres 1 e 2 do ano de 2013 ate o ano de 2025. Para fins de melhores resultados foi utilizado uma amostra apenas dos anos de 2023 ate 2025, tal escolha é justificada pelos eventos relacionados diretamente ao sistema de seleção como a alteração que permite alunos utilizarem notas dos ultimas 3 provas do ENEM \cite{uol2025mec} e a Pandemia que assolou o pais \cite{werneck2020pandemia}. 
+    
+    Os demais dados importantes para a realização da pesquisa estavam dispersos por varios editais oficiais do SISU \cite{brasil2010sisu} ao decorrer dos anos de 2023 ate 2025. A amostra trabalhada no arquivo \texttt{CSV} consolidado recorta o período de 2023 até 2025 \cite{brasil2009portariaenem}, com divisão temporal dinâmica definida pelo \texttt{ultimo\_semestre} presente na base. A extração ocorreu em grande parte de forma manual, com organização inicial por curso e semestre.
+
+    Os criterios a serem coletados foram os cursos, por serem o conceito central da aplicação, notas de corte, com elas é possivel realizar o calculo que permitira prever as chances do aluno, numero de vagas e ingressantes, auxilia no calculo de rigorosidade do curso, taxa de evasão, permite uma melhor analise das chances do aluno entrar na fila de espera, entre outros dados de tamanha importancia e qualidade.
+
+    
+\section{Polimento e Filtragem dos Dados}\label{sec:polimento-e-filtragem-dos-dados}
+
+\subsection{Remoção}
+Essa tarefa a principio nao estava planejada no plano original da pesquisa mas com o decorrer que o projeto foi progredindo se foi notado a irrelevancia de algumas levas de dados que foram coletados nas amostras, dados esses que não seriam de uso efetivo na aplicação de ML ou que então iriam ativamente afetar o resultado final. 
+
+Apos algumas analises, foi-se concluido que alguns atributos seriam excluidos, A tabela 2 abaixo ira apresentar uma lista com atributos que foram coletados mas que não foram utilizados.
+
+\begin{table}[!h]
+	\centering
+	\captionsetup{width=7cm}
+	\caption{Atributos removidos}
+	\label{tab:atributos-removidos}
+	\begin{tabular}{cl}
+		\toprule
+		N° & Nome do atributo \\
+		\midrule
+		1 & Media\_individual \\
+		2 & Media\_estadual \\
+		3 & concluintes \\
+		4 & Nota\_de\_corte\_LI\_EP \\
+		5 & Notas \\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+\subsection{Limpeza}
+    Nessa tarefa foram feitas as correções dos dados de acordo com as verificações de qualidade. Foram realizadas alterações nos nomes das colunas, removendo acentos e padronização de formatos numéricos (vírgula decimal e sinal de percentual). Registros sem nota de corte válida são filtrados para a construção do conjunto supervisionado; taxas de evasão fora de $[0\%, 100\%]$ são convertidas em ausentes e imputadas pela mediana do curso (ou geral), enquanto lacunas em \texttt{vagas} são recuperadas pela paridade do semestre (\texttt{.1} ou \texttt{.2}) do curso, e os demais valores ausentes numéricos são tratados por \texttt{SimpleImputer(strategy='median')} dentro do \textit{pipeline} de \textit{Machine Learning}.
+
+
+\subsection{Organização}
+    Nessa tarefa teve como intuito organizar o volume de dados de uma forma de facil acesso e de facil pesquisa permitindo tanto que o algoritmo quanto um humano conseguisse de forma eficiente navegar ou buscar dados especificos. Seguem as informações a respeito da organização de atributos na figura 6.
+         \begin{figure}[H]
+    \centering
+    \Caption{\label{fig:organiza} Organização dos dados em planilha}
+    \UFCfig{}{
+        \includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{figuras/organizacao-dados.png}
+    }{
+        \Fonte{Autor}
+    }
+\end{figure}
+
+% Garante que nenhuma figura da seção anterior passe para a próxima subseção
+\FloatBarrier
+    
+    
+\section{Desenvolvimento do Modelo}\label{sec:desenvolvimento-do-modelo}
+
+A etapa de modelagem consiste na abstração por meio de praticas matematicas, estatística e computacional, cujo objetivo é transformar os dados históricos brutos em estruturas lógicas que são capazes de gerar previsões de confiança. No projeto o ciclo de vida da modelagem preditiva foi estruturado em quatro fases sequenciais:
+
+\begin{enumerate}
+    \item \textbf{Limpeza e padronização dos dados:} conversão de tipos numéricos, remoção de inconsistências e imputação controlada de valores ausentes.
+    \item \textbf{Engenharia de atributos temporais:} extração de inconsistencias , janelas expansivas e indicadores de demanda capaz de analisar tendencias e anomalias.
+    \item \textbf{Formalização matemática e aprendizado supervisionado:} treinamento e comparação dos algoritmos de regressão combinados .
+    \item \textbf{Validação temporal:} avaliação fora da amostra respeitando para seleção do melhor modelo e calculo de confiança das previsões.
+\end{enumerate}
+
+Antes da etapa de treinamento, o conjunto de dados passa por um rigoroso processo de saneamento para mitigar anomalias e preservar a integridade da base:
+
+\begin{enumerate}
+    \item \textbf{Valores inválidos ou inconsistências graves:} taxas de evasão invalidas são convertidas em valores nulos e imputadas pela mediana histórica do respectivo curso .
+    \item \textbf{Perdas informacionais em colunas estruturais:} lacunas na oferta de vagas são recuperadas respeitando a ultima nota do respectivo semestre.
+\end{enumerate}
+
+Diferentemente de abordagens  baseadas em pesos fixos , o projeto formula a projeção da nota de corte como um problema de aprendizado supervisionado. Para cada curso no semestre $t$, o modelo utiliza apenas informações observadas até $t$  como os cortes recentes ($c_t, c_{t-1}, c_{t-2}$), a média e o desvio-padrão expansivos, a variação semestral ($\Delta c_1$), a taxa de evasão, a razão entre ingressantes e vagas e a paridade do semestre subsequente, para estimar a nota de corte do próximo processo seletivo ($\hat{c}_{t+1}$). O pipeline compara quatromodelos contra baselines estatísticas o modelo com menor Erro Médio Absoluto (MAE) na validação temporal.
+
+A partir da nota de corte projetada pelo modelo vencedor ($\hat{c}_{t+1}$) e da incerteza calibrada ($\sigma$) — obtida pela combinação equitativa entre a dispersão histórica do curso e o erro residual absoluto observado no conjunto de teste —, calcula-se o escore padronizado $Z$ do candidato:
+
+\begin{equation}
+    \label{eq:indices}
+    Z = \frac{\text{Nota}_{\text{aluno}} - \hat{c}_{t+1}}{\sigma}
+\end{equation}
+
+Por meio da Função de Distribuição Acumulada Normal ($\Phi(Z)$), o algoritmo calcula a probabilidade do alino ingressar na chamada regular, expressando em uma escala de $0\%$ a $100\%$. Enquanto a maioria dos simuladores convencionais utiliza metodos lineares, apenas calculando a nota do aluno contra a nota de corte, o projeto trabalha com o conceito de lista de espera: quando $\text{Nota}_{\text{aluno}} < \hat{c}_{t+1}$, calcula-se um aumento nas chances de ingressar causado pela taxa de evasão, pela flexibilidade de ingresso do curso  e por um fator de decaimento proporcional à proximidade do corte, permitindo gerar uma recomendação estrategica para o estudante.

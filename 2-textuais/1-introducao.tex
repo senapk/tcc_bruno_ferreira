@@ -1,0 +1,86 @@
+\chapter{Introdução}
+\label{cap:introducao}
+Esta pesquisa diz respeito do uso de Aprendizado de Maquina (AM), ou em inglês, Machine Learning (ML), como ferramenta a fim de auxiliar alunos do ensino medio a ingressar no ensino superior, a fim melhorar o indices de alunos que ingressam no superior. A partir da análise de dados historicos armazenados em bancos de dados e em editais, definindo-se a construção de um modelo preditivo que possa com os dados, calcular as chances do aluno ingressar em curso do ensino superior.
+
+O uso da tecnologia no cenario da educação vem, ultimamente, se mostrando eficaz no auxilio aos alunos de todas as areas de ensino. Com a diminuição da distancia entre os alunos e as novas tecnologias, o acesso a conhecimento e a analise de desempenho, se tornaram fatores essenciais \cite{fundacaoitau_ia}
+
+Vive-se em um atual cenario de centralização da informação, onde os dados definem a organização social, cultural e economica conteporanea. O desigual acesso a dados na atual sociedade geram inumeros riscos aos individuos\cite{castells1999sociedade}.
+
+O aluno que deseja ingressar de forma gratuita no ensino superior deve primeiro passar pela prova Exame Nacional do Ensino Médio (ENEM) e depois passar pelo sistema de seleção do Sistema de Seleção Unificada \cite{luz2020sisu}. Porem com as recentes alterações nos mecanismos de ingresso do ensino superior muitos alunos de camadas populares estão com assimetria no acesso a informações importantes o que diminuem suas chances de ingressar \cite{barros2015expansao}.
+
+Muitos estudantes saem do ensino medio completamente alheios sobre o que querem cursar ou ate mesmo sabem o que desejam de vocação mas não tem noção de como seguir nessa vocação, o que força alunos nesse "tempo de estranhamento" tomar escolhas baseadas em percepções superficiais ou "achismo" \cite{coulon2008condicao}.
+
+Não se tem a presença de muitas ferramentas com o intuito genuino de auxiliar alunos durantes esse tempo turbulento que é a fase de ingressar para o ensino superior. As informações são dissolvidas em editais e portarias, e não se tem muitas formas do aluno calcular ou simular suas probabilidades de ingressar no ensino superior.
+
+ML é uma da das areas da ciencia da computação que teve uma enorme evolução na capacidade de calculo de probabilidades. Dessa forma, demonstrando ser uma ferramenta excepcional quando utilizado de forma correta no cenario da educação, permitindo, que seja calculado as chances de evasão de alunos como tambem seu desempenho \cite{ensaio2022ia_evasao}.
+
+Levando em contexto tudo ja dito, essa pequisa visa, não apenas, calcular as chances de um aluno ingressar no ensino superior, mas com analise critica de dados cruciais coletados, desenvolver um modelo analitico capaz de aixiliar o aluno na tomada de sua decição, clareando sua percepção da situação que se encontra. 
+
+\section{Problema e motivação}\label{sec:problema-e-motivacao}
+
+\subsection{Problema}
+O momento de ingressar no ensino superior, para um aluno de ensino medio, representa um momento decisivo muito tenso na sua trajetoria educacional e profissional, mas tal momento muitas vezes é marcado por barreiras e dificuldades que vão muito alem de rendimento academico e provas. 
+A desinformação vai muito alem de coisas basicas como, saber a data da prova ou qual tipo de caneta deve utilizar, abrange sobre como todo o sistema funciona na pratica, o cenario educacional do brasil tem varios mecanismos de acesso como: ENEM, SISU, PROUNI e FIES.  O que cria um cenario complexo, essa ausência de clareza alimenta o que se pode chamar de "alheamento" em relação à vida universitária. Essa falta de noção do cotidiano academico, oportunidade e disponibilidade de cursos e as pespectivas reais do cenario profissional, o jovem tende a tomar decisões baseadas em impressões superficiais, estereótipos ou pressões externas.
+
+Na atual sociedade fortemente centrada em recursos e ferramentas digitais, a ausência de ferramentas tecnológicas voltadas à educação aprofunda essas desigualdades. As Tecnologias educacionais têm o potencial de viabilizar o acesso a informações estratégicas e auxiliar o estudante ao longo do ensino médio.Quando essas ferramentas inexistem ou não chegam ao aluno, a preparação e a tomada de decisão ficam restritas ao repertório imediato da escola ou da rede familiar.
+
+Nessa contexto apresentado, o problema a ser resolvido pela pesquisa é: \textbf{De que forma se pode desenvolver uma aplicação com tecnicas de ML que pode axiliar alunos na ingressar do ensino superior calculando as probabilidades de ingressar?}
+
+\subsection{Motivação}
+Observou-se inicialmente a importancia desse tema a partir de relatos de alunos do ensino superior, a respeito das dificuldades e de falta de informação durante o momento de ingressar no ensino superior via SISU. Apartir desses relatos iniciais foi feito um levantamento de dados feito no Instituto Nacional de Estudos e Pesquisas Educacionais(INEP), Ministério da Educação(MEC) e na internet em geral. A partir desse segundo levantamento, ficou obvio a ausencia de ferramentas especificas para o auxilio de alunos que desejam ingressar no ensino superior que fazem uso de tecnicas de machine learning.
+
+A tabela 1 abaixo, demonstra a a ausencia de ferramentas voltadas especificamente para o cenario de ingressar do ensino superior inserido no contexto educacional do ensino medio. Dessa forma se mostrou mais que necessario o desenvolvimento de uma aplicação de predição utilizando tecnicas de ML a fim de axuliar alunos no ensino medio a ingressar no ensino superior. 
+
+\begin{table}[htbp]
+\centering
+\caption{Resumo quantitativo das ferramentas tecnológicas identificadas por categoria educacional}
+\label{tab:resumo_ferramentas}
+\begin{tabularx}{\textwidth}{c >{\raggedright\arraybackslash}p{5.2cm} c >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{\#} & \textbf{Categoria} & \textbf{Qtd.} \\
+\midrule
+1 & Ferramentas tecnológicas na educação (Geral) & 14 \\
+\addlinespace
+2 & Ferramentas de Machine Learning / IA na educação (Geral) & 12  \\
+\addlinespace
+3 & Ferramentas tecnológicas voltadas ao Ensino Médio & 13  \\
+\addlinespace
+4 & Ferramentas de ML / IA voltadas ao Ensino Médio & 12  \\
+\addlinespace
+5 & Ferramentas tecnológicas para ingresso no Ensino Superior & 10  \\
+\addlinespace
+6 & Ferramentas de ML / IA para predição/auxílio no ingresso ao Ensino Superior & 4  \\
+\bottomrule
+\end{tabularx}
+\par\vspace{0.2cm}
+\footnotesize\textit{Fonte:} Elaborado pelo autor (2026) com base no mapeamento de plataformas educacionais, edtechs e iniciativas acadêmicas.
+\end{table}
+
+\section{Objetivos Gerais}\label{sec:objetivos-gerais}
+O  objetivo geral deste trabalho é, utilizando técnicas de machine learning, desenvolver uma aplicação capaz de auxiliar alunos a ingressarem no ensino superior.
+
+
+\section{Objetivos Especificos}\label{sec:objetivos-especificos}
+\begin{enumerate}
+    \item Realizar uma análise bibliográfica a fim de descobrir e analisar o funcionamento da ingressar para o ensino superior quanto a fatores influentes e teorias relacionadas à questão;  
+    \item Identificar quais dados e informações, conforme o levantamento feito e que são de importância para o modelo estão disponíveis para acesso e coleta;
+    \item Selecionar, relacionar e coletar os dados e informações disponíveis e de maior relevância a fim de compor o(s) banco de dados de amostra(s)  
+    \item Preparar os conjuntos de dados para treinamento e teste do modelo;
+    \item  Treinar, testar e validar o modelo.
+\end{enumerate}
+
+
+%Testando o símbolo $\symE$
+
+%\lipsum[5]  % Simulador de texto, ou seja, é um gerador de lero-lero.
+
+%	\begin{alineas}
+%		\item Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc dictum sed tortor nec viverra.
+%		\item Praesent vitae nulla varius, pulvinar quam at, dapibus nisi. Aenean in commodo tellus. Mauris molestie est sed justo malesuada, quis feugiat tellus venenatis.
+%		\item Praesent quis erat eleifend, lacinia turpis in, tristique tellus. Nunc dictum sed tortor nec viverra.
+%		\item Mauris facilisis odio eu ornare tempor. Nunc dictum sed tortor nec viverra.
+%		\item Curabitur convallis odio at eros consequat pretium.
+%	\end{alineas}
+	
+
+	

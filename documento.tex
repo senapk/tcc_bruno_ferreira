@@ -1,0 +1,135 @@
+\documentclass[        
+    a4paper,          % Tamanho da folha A4
+    12pt,             % Tamanho da fonte 12pt
+    chapter=TITLE,    % Todos os capitulos devem ter caixa alta
+    section=Title,    % Todas as secoes devem ter caixa alta somente na primeira letra
+    subsection=Title, % Todas as subsecoes devem ter caixa alta somente na primeira letra
+    oneside,          % Usada para impressao em apenas uma face do papel
+    english,          % Hifenizacoes em ingles
+    spanish,          % Hifenizacoes em espanhol
+    brazil,           % Ultimo idioma eh o idioma padrao do documento
+    fleqn             % Comente esta linha se quiser centralizar as equacoes. Comente também a linha 65 abaixo
+]{lib/abntex2}
+\usepackage{float}
+\usepackage{placeins}
+\input{lib/preambulo}
+
+\setlength{\mathindent}{0pt} %Complementa o alinhamento de equações 
+
+\trabalhoacademico{tccgraduacao}
+
+
+\ehqualificacao{nao}
+
+
+
+\removerbordasdohyperlink{sim} 
+
+
+
+\cordohyperlink{nao}
+
+
+\ies{Universidade Federal do Ceará}
+\iessigla{UFC}
+\centro{Campus Quixadá}
+\departamento{}
+
+
+
+\graduacaoem{Engenharia de Software}
+\habilitacao{bacharel} % Ou licenciado(a)
+
+
+\autor{Bruno Vinicius Tito Ferreira}
+\titulo{Uma Aplicação de Predição Utilizando Machine Learning Para Auxiliar Aluno a ingressar no Ensino Superior}
+\data{2026}
+\local{Quixada}
+
+% Exemplo: \dataaprovacao{01 de Janeiro de 2012}
+\dataaprovacao{xx/xx/xxxx.}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%           Informação sobre o Orientador         %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\orientador{Prof. David Sena}
+\orientadories{Universidade Federal do Ceará (UFC)}
+\orientadorcentro{Sistemas de Informação}
+\orientadorfeminino{nao} % Coloque 'sim' se for do sexo feminino
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%          Informação sobre o Coorientador        %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Deixe o nome do coorientador em branco para remover do documento
+
+\coorientador{}
+\coorientadories{Universidade Coorientador (SIGLA)}
+\coorientadorcentro{Centro do Coorientador (SIGLA)}
+\coorientadorfeminino{nao} % Coloque 'sim' se for do sexo feminino
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%              Informação sobre a banca           %%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% Atenção! Deixe em branco o nome do membro da banca para remover da folha de aprovacao
+
+% Exemplo de uso:
+% \membrodabancadois{Prof. Dr. Fulano de Tal}
+% \membrodabancadoisies{Universidade Federal do Ceará - UFC}
+
+
+\membrodabancadois{Prof. Dr. Xxxxxxx Xxxxxx Xxxxxxx}
+\membrodabancadoiscentro{Faculdade de Filosofia Dom Aureliano Matos (FAFIDAM)}
+\membrodabancadoisies{Universidade do Membro da Banca três (SIGLA)}
+
+\begin{document}	
+
+	% Elementos pré-textuais
+	\imprimircapa{}
+	\imprimirfolhaderosto{}
+	%\imprimirerrata{elementos-pre-textuais/errata}
+	\imprimirfolhadeaprovacao
+	\imprimirdedicatoria{1-pre-textuais/dedicatoria}
+	\imprimiragradecimentos{1-pre-textuais/agradecimentos}
+	\imprimirepigrafe{1-pre-textuais/epigrafe}
+	\imprimirresumo{1-pre-textuais/resumo}
+	\imprimirlistadeilustracoes
+	\imprimirlistadetabelas
+	%\imprimirlistadequadros
+	%\imprimirlistadealgoritmos
+	%\imprimirlistadecodigosfonte
+	\imprimirlistadeabreviaturasesiglas
+	%\imprimirlistadesimbolos{1-pre-textuais/lista-de-simbolos}   
+	\imprimirsumario
+	
+	\setcounter{table}{0}% Deixe este comando antes da primeira tabela.
+	
+	%Elementos textuais
+	\textual
+	\input{2-textuais/1-introducao}
+	\input{2-textuais/2-fundamentacao-teorica}
+	\input{2-textuais/3-metodologia}
+	\input{2-textuais/4-resultados}
+	\input{2-textuais/5-conclusao}
+    \input{2-textuais/trabalhos-relacionados}
+	
+	%Elementos pós-textuais	
+	%\bibliography{3-pos-textuais/referencias}
+%	\imprimirglossario %	
+	%\imprimirapendices
+		% Adicione aqui os apendices do seu trabalho
+		%\input{3-pos-textuais/apendices/apendice-a}
+		%\input{3-pos-textuais/apendices/apendice-b}
+		%\input{3-pos-textuais/apendices/apendice-c}
+		
+		%\imprimiranexos
+		% Adicione aqui os anexos do seu trabalho
+		%\input{3-pos-textuais/anexos/anexo-a}
+		%\input{3-pos-textuais/anexos/anexo-b}		
+    %\imprimirindice
+    
+	
+\bibliography{3-pos-textuais/referencias}
+\end{document}

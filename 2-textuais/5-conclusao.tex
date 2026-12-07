@@ -1,0 +1,46 @@
+\chapter{Conclusões e Trabalhos Futuros}
+\label{chap:conclusoes}
+
+A educação é um assunto de extrema importancia para o cenario atual do Brasil , ele permite que superemos dificuldades estruturais, a viabilização da educação para as camadas mais populares da população permitira um invenstimento consideravel em todas as areas da educação, afinal a formação de profissionais no ensino superior é um investimento direto a economia e desenvolvimento do pais.
+Nas palavras de Bourdieu,\cite{bourdieu2014} os filhos das classes populares, o acesso ao ensino superior nao representa apenas a aquisição de um diploma, mas a conquista de um capital cultural e simbolico, capaz de romper as barreiras sociais estabelecidas.
+Garantir que todas as pessoas tenham o acesso a um ensino superior não apenas traz melhorias economicas, como citado anteriormente tambem traz melhorias na vida daqueles que quebram os paradigmas atrelado a força as pessoas que compõe as camadas mais populares. O aprimoramento da qualidade da população por meio da educação superior constitui um dos fatores mais decisivos para o aumento da produtividade economica e bem estar geral da população, afirma Schultz\cite{schultz1973capital}.
+
+Durante a produção desta pesquisa se foi leventada alguns objetivos, traçados com o intuito de garantir um desenvolvimento de um modelo com excelencia, onde de antemão ja posso confirmar que todos foram alcançados durante o desenvolvimento desta pesquisa. Onde o mais base, mas ainda de tremenda importancia foi compreender das dificuldades que alunos enfrentam ao tentar ingressar no ensino superior e como aplicar tecnicas de machine learning para amenizar tais fatores.
+
+O segundo objetivo foi idealizar qual seria a forma que deveria se abordado o problema, uma serie de questionamentes surgiram a mente ao pensar como deveriamos fazer, considerando a natureza volatil das notas de corte durante a epoca de inscrições.
+
+O terceiro objetivo foi identificar quais os dados seriam de importancias para a nossa pesquisa, a principio uma parte facil, mas infelizmente, na realizade da coleta de dados, nem todos os dados estão disponiveis, ou limpos ou de facil acesso, o que nos força a mudar os criterios de busca ao se deparar com leva de dados que a principio se monstraram escenciais mas que infezlimente não são de livre acesso.
+
+O quarto objetivo diz respeito ao tratamento de tais dados coletados, infelizmente , a realidade é que os dados nunca vem bonitos e pronto para uso, maioria das vezes eles nem são armazenados todos juntos, o que nos forçou a um tratamento a fim de evitar valores nulos, valores fora do alcançe aceitavel ou valores fora do padrão que estamos trabalhando.
+
+O quinto objetivo foi preparar os conjuntos de dados para treinamento e teste dos modelos. Após a limpeza, a engenharia de atributos temporais sem vazamento de dados e a divisão temporal por \texttt{ultimo\_semestre}, os conjuntos \texttt{X} e \texttt{y} foram estruturados no \textit{notebook} em Python utilizando \texttt{pandas}, \texttt{numpy} e \texttt{scikit-learn}.
+
+O sexto objetivo foi treinar, testar e validar os modelos. Para cumprir esse objetivo utilizou-se a metodologia CRISP-DM para guiar o fluxo experimental e \texttt{scikit-learn} (com \texttt{ColumnTransformer}, \texttt{Pipeline}, \texttt{Ridge}, \texttt{HuberRegressor}, \texttt{RandomForestRegressor} e \texttt{HistGradientBoostingRegressor}) e \texttt{scipy} para o treinamento comparativo, a validação temporal e o cálculo probabilístico de ingresso.
+
+Entre os resoltudados obtidos pode se destacar que:
+\begin{enumerate}
+    \item É possivel especular as chances de um aluno ingressar em determinado cursos do ensino superior
+    \item Caso ele não tenha nota o bastante para ingressar em um curso especifico, o modelo pode indica-lo qual melhor escolha a tomar.
+\end{enumerate}
+
+Durante o processo de desenvolvimento desta pesquisa, uma serie de dificuldades foi-se encontradas, algumas de destaque são:
+\begin{enumerate}
+    \item Achar todas as informações relevantes, como ja citado, grande parte dos dados estavam escassos em sites e editais.
+    \item Desenvolver um calculo matematico que permita calcular as probabilidades de ingressão de um aluno.
+    \item Manter uma padronização dos dados, pois cada um das categorias de dados coletados estavam em tipos diferentes, alguns inteiros, outros em decimais e alguns em porcentagem.
+\end{enumerate}
+
+Com estudo futuros da presente pesquisa, espera se utilizar outros algoritimos e calculos mais refinados e comparar os resultados com os atuais que serão coletados futuramente.
+
+%\label{sec:contribuicoes-do-trabalho}
+
+
+
+%\label{sec:limitacoes}
+
+
+
+
+
+
+
